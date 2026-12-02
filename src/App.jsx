@@ -1,3 +1,7 @@
+
+App-code.txt
+
+100%
 import React, { useState, useEffect, useRef } from "react";
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts";
 
@@ -45,10 +49,10 @@ const SEEDED_GAMES = [
   {date:"2026-10-08",winningTeam:"White",redTeam:["Ade", "Alex", "Andrew", "Brian Mc", "Hase", "Mark", "Pring", "Sam T", "Gordon", "Joe", "Liam"],whiteTeam:["Andy", "Brian", "Conor", "Green", "Harry", "Jack L", "Jon R", "Miles", "Rob", "John S", "Kofi"],scorers:{"Ade": 2, "Brian Mc": 1, "Conor": 1, "Jack L": 1, "Joe": 1, "Mark": 1},ownGoals:{"Alex": 1},gf:3,ga:5},
   {date:"2026-10-15",winningTeam:"Red",redTeam:["Brian", "Brian Mc", "Conor", "Green", "Harry", "Hase", "Jack L", "Rob", "Tony", "Andrew", "Paul Mc"],whiteTeam:["Ade", "Alex", "Andy", "Ben", "Jack R", "Joe", "Kofi", "Liam", "Miles", "Sam T", "Spud"],scorers:{"Andrew": 1, "Harry": 3, "Jack L": 1, "Liam": 1, "Tony": 1},ownGoals:{},gf:6,ga:1},
   {date:"2026-10-22",winningTeam:"White",redTeam:["Callum", "Harri", "Green", "Rob", "Hase", "Ade", "Andy", "Paul Mc", "Liam", "Mark"],whiteTeam:["Alex", "Harry", "Conor", "Sam T", "Jon R", "Miles", "Will C2", "Spud", "Andrew", "Kofi"],scorers:{"Ade": 1, "Liam": 2, "Harry": 3, "Andrew": 1, "Will C2": 4},ownGoals:{"Andy": 1},gf:9,ga:3},
-  {date:"2026-10-29",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Andrew": 1, "Harry": 2, "Liam": 1},attendees:["Alex", "Andrew", "Brian Mc", "Gordon", "Green", "Harry", "Joe", "Jon R", "Kofi", "Liam", "Mark", "Paul Mc", "Pring", "Rob", "Sam T", "Smith"],ownGoals:{},gf:0,ga:0},
-  {date:"2026-11-05",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Callum": 2, "Conor": 1, "Joe": 1, "Liam": 3, "Rob": 1},attendees:["Alex", "Andrew", "Brian", "Callum", "Conor", "Crosby", "Green", "Harry", "Hase", "Joe", "Jon R", "Kofi", "Liam", "Miles", "Paul Mc", "Rob", "Sam T", "Shaun", "Smith", "Spud"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-10-29",winningTeam:"White",redTeam:["Jack L", "Joe", "Brian Mc", "Jon R", "Tony", "Pring", "Andrew", "Paul Mc", "Kofi"],whiteTeam:["Harry", "Alex", "Sam T", "Rob", "Green", "Andy", "Mark", "Gordon", "Liam"],scorers:{"Andrew": 1, "Harry": 2, "Liam": 1},ownGoals:{},gf:3,ga:1},
+  {date:"2026-11-05",winningTeam:"Draw",redTeam:["Shaun", "Callum", "Sam T", "Harry", "Conor", "Smith", "Paul Mc", "Rob", "Hase"],whiteTeam:["Spud", "Joe", "Green", "Liam", "Andrew", "Jon R", "Brian", "Kofi", "Miles"],scorers:{"Callum": 2, "Conor": 1, "Joe": 1, "Liam": 3, "Rob": 1},ownGoals:{},gf:4,ga:4},
   {date:"2026-11-12",winningTeam:"Red",redTeam:["Crosby", "Green", "Harri", "Harry", "Jack L", "Liam", "Pring", "Sam T", "Shaun", "Spud"],whiteTeam:["Andrew", "Brian", "Callum", "Gordon", "Hase", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Rob", "Smith"],scorers:{"Green": 1, "Harry": 3, "Joe": 1, "Liam": 4},ownGoals:{},gf:8,ga:1},
-  {date:"2026-11-19",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Jack L": 1, "Miles": 1, "Sam T": 1},attendees:["Andrew", "Ben", "Brian", "Brian Mc", "Conor", "Crosby", "Gordon", "Green", "Harri", "Harry", "Hase", "Jack L", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Pring", "Rob", "Sam T", "Smith", "Spud"],ownGoals:{"Hase": 1},gf:0,ga:0},
+  {date:"2026-11-19",winningTeam:"Draw",redTeam:["Jack L", "Spud", "Andrew", "Ben", "Brian", "Rob", "Conor", "Paul Mc", "Sam T", "Jon R", "Hase", "Ade"],whiteTeam:["Joe", "Gordon", "Harri", "Green", "Pring", "Brian Mc", "Olly", "Crosby", "Jack R", "Harry", "Miles", "Liam"],scorers:{"Jack L": 1, "Miles": 1, "Sam T": 1},ownGoals:{"Hase": 1},gf:2,ga:2},
   {date:"2026-11-26",winningTeam:"Red",redTeam:["Ade", "Andrew", "Conor", "Green", "Jack L", "Jon R", "Liam", "Pring", "Sam T", "Smith"],whiteTeam:["Brian Mc", "Callum", "Crosby", "Gordon", "Harry", "Hase", "Jack R", "Joe", "Miles", "Shaun"],scorers:{"Jack L": 1, "Liam": 1, "Conor": 1, "Callum": 1, "Gordon": 1},ownGoals:{"Crosby": 1},gf:4,ga:2},
 ];
 
@@ -245,6 +249,7 @@ const DEFAULT_PROFILES = {
   "Smith": { ability: 2, fitness: 2 },
   "Harri": { ageGroup: "u25" },
   "Will C2": { ageGroup: "u25", ability: 5, fitness: 4 },
+  "Olly": { ageGroup: "u25", ability: 3, fitness: 4 },
 };
 
 const AGE_GROUPS = [
@@ -326,7 +331,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-3";
+const APP_VERSION = "2026-12-02-14";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -930,16 +935,24 @@ const RANKINGS = [
 const MEDAL_COLORS = ["#f59e0b", "#9ca3af", "#cd7c3a"];
 const MEDAL_LABELS = ["🥇", "🥈", "🥉"];
 
+const QUALIFY_GAMES = 8; // 1/4 of a season — the bar for a "qualified" player
+
 function RankingsView({ players: PLAYERS }) {
   const [activeRanking, setActiveRanking] = useState("goals");
+  const [qualifiedOnly, setQualifiedOnly] = useState(true);
   const ranking = RANKINGS.find(r => r.id === activeRanking);
 
+  // Qualified-only hides sub-8-game players entirely; off shows everyone but
+  // the ranking still honours each category's own minimum.
   const sorted = [...PLAYERS]
-    .filter(p => p.games_attended >= ranking.minGames)
+    .filter(p => qualifiedOnly
+      ? p.games_attended >= QUALIFY_GAMES
+      : p.games_attended >= ranking.minGames)
     .sort((a, b) => {
       const va = ranking.fn(a), vb = ranking.fn(b);
       return ranking.higherIsBetter ? vb - va : va - vb;
     });
+  const unqualified = (p) => p.games_attended < QUALIFY_GAMES;
 
   const topVal = ranking.fn(sorted[0]);
 
@@ -975,6 +988,22 @@ function RankingsView({ players: PLAYERS }) {
         </div>
       </div>
 
+      {/* Qualified-only toggle */}
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:18,
+        background:"rgba(255,255,255,0.02)", border:"1px solid #1f2937", borderRadius:10, padding:"10px 14px" }}>
+        <div>
+          <div style={{ fontSize:12, fontWeight:700, color:"#cbd5e1" }}>Qualified players only</div>
+          <div style={{ fontSize:10, color:"#4b5563" }}>Hide anyone with fewer than {QUALIFY_GAMES} games (¼ season)</div>
+        </div>
+        <button onClick={() => setQualifiedOnly(q => !q)} style={{
+          position:"relative", width:46, height:26, borderRadius:20, border:"none", cursor:"pointer",
+          background: qualifiedOnly ? "#34d399" : "#374151", transition:"background 0.15s", flexShrink:0,
+        }}>
+          <span style={{ position:"absolute", top:3, left: qualifiedOnly ? 23 : 3, width:20, height:20,
+            borderRadius:"50%", background:"#fff", transition:"left 0.15s" }} />
+        </button>
+      </div>
+
       {/* Podium for top 3 */}
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 8, marginBottom: 24, padding: "0 8px" }}>
         {[sorted[0], sorted[1], sorted[2]].map((p, podiumIdx) => {
@@ -994,7 +1023,7 @@ function RankingsView({ players: PLAYERS }) {
               }}>
                 {p.name[0]}
               </div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#f1f5f9", textAlign: "center" }}>{p.name}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#f1f5f9", textAlign: "center" }}>{p.name}{unqualified(p) && <span style={{ color:"#f59e0b" }}>*</span>}</div>
               <div style={{ fontSize: 12, color: ranking.color, fontWeight: 800 }}>{ranking.fmt(val)}</div>
               <div style={{
                 width: "100%",
@@ -1055,6 +1084,7 @@ function RankingsView({ players: PLAYERS }) {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 13, fontWeight: isTop3 ? 700 : 400, color: isTop3 ? "#f1f5f9" : "#9ca3af", marginBottom: 3 }}>
                   {p.name}
+                  {unqualified(p) && <span title={`Fewer than ${QUALIFY_GAMES} games`} style={{ color:"#f59e0b", marginLeft:3, fontWeight:800 }}>*</span>}
                   {i === 0 && <span style={{ marginLeft: 6, fontSize: 10, color: ranking.color, background: `${ranking.color}20`, padding: "1px 6px", borderRadius: 4 }}>LEADER</span>}
                 </div>
                 {/* Bar */}
@@ -1084,6 +1114,9 @@ function RankingsView({ players: PLAYERS }) {
             </div>
           );
         })}
+      </div>
+      <div style={{ fontSize:10, color:"#4b5563", fontStyle:"italic", marginTop:10, textAlign:"center" }}>
+        <span style={{ color:"#f59e0b", fontWeight:800 }}>*</span> fewer than {QUALIFY_GAMES} games played — small sample, treat with caution
       </div>
     </div>
   );
@@ -1270,6 +1303,47 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
   const [addError, setAddError]     = useState("");
   const [addSuccess, setAddSuccess] = useState("");
   const [profiles, setProfiles]     = useState(DEFAULT_PROFILES);
+
+  // ── Rolodex submissions awaiting approval ──────────────────────────────────
+  const [pendingRolodex, setPendingRolodex] = useState([]);
+  const loadPending = async () => {
+    try { const s = await Storage.get("thunade_rolodex_pending"); setPendingRolodex(s ? JSON.parse(s) : []); } catch(e) { setPendingRolodex([]); }
+  };
+  useEffect(() => { loadPending(); const iv = setInterval(loadPending, 20000); return () => clearInterval(iv); }, []);
+
+  const acceptSubmission = async (ts) => {
+    const entry = pendingRolodex.find(e => e.ts === ts);
+    if (!entry) return;
+    // add to the live Rolodex
+    let roll = [];
+    try { const s = await Storage.get("thunade_rolodex"); if (s) roll = JSON.parse(s); } catch(e) {}
+    const { ts: _omit, ...clean } = entry;
+    roll = [...roll, clean].sort((a,b) => a.name.localeCompare(b.name));
+    await Storage.set("thunade_rolodex", JSON.stringify(roll));
+    // remove from pending
+    const nextPending = pendingRolodex.filter(e => e.ts !== ts);
+    setPendingRolodex(nextPending);
+    await Storage.set("thunade_rolodex_pending", JSON.stringify(nextPending));
+  };
+  const denySubmission = async (ts) => {
+    const nextPending = pendingRolodex.filter(e => e.ts !== ts);
+    setPendingRolodex(nextPending);
+    await Storage.set("thunade_rolodex_pending", JSON.stringify(nextPending));
+  };
+
+  // ── Ticker config (rolling bar messages + which auto-stats show) ────────────
+  const [ticker, setTicker] = useState({ messages: [], stats: {} });
+  const [tickerMsg, setTickerMsg] = useState("");
+  const [tickerSaved, setTickerSaved] = useState(false);
+  useEffect(() => {
+    (async () => {
+      try { const s = await Storage.get("thunade_ticker"); if (s) { const p=JSON.parse(s); setTicker({ messages:p.messages||[], stats:p.stats||{} }); } } catch(e) {}
+    })();
+  }, []);
+  const persistTicker = async (next) => { setTicker(next); await Storage.set("thunade_ticker", JSON.stringify(next)); setTickerSaved(true); setTimeout(()=>setTickerSaved(false),2500); };
+  const addTickerMsg = async () => { const m=tickerMsg.trim(); if(!m)return; await persistTicker({ ...ticker, messages:[...ticker.messages, m] }); setTickerMsg(""); };
+  const removeTickerMsg = async (i) => { await persistTicker({ ...ticker, messages: ticker.messages.filter((_,x)=>x!==i) }); };
+  const toggleTickerStat = async (key) => { const cur = ticker.stats?.[key] !== false; await persistTicker({ ...ticker, stats: { ...ticker.stats, [key]: !cur } }); };
 
   // Load profiles, merging stored over hardcoded defaults
   useEffect(() => {
@@ -1483,6 +1557,8 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
         {btn("👤 Players",  view==="players", () => setView("players"), "#34d399")}
         {btn("⭐ Profiles", view==="profiles", () => setView("profiles"), "#f59e0b")}
         {btn("💾 Backup",   view==="backup",   () => setView("backup"), "#34d399")}
+        {btn(`📇 Submissions${pendingRolodex.length ? ` (${pendingRolodex.length})` : ""}`, view==="submissions", () => setView("submissions"), "#60a5fa")}
+        {btn("📢 Ticker",   view==="ticker",   () => setView("ticker"), "#fbbf24")}
         {btn("⚙️ Settings", view==="settings", () => setView("settings"), "#a78bfa")}
       </div>
 
@@ -1764,6 +1840,79 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
         </div>
       )}
 
+      {view === "ticker" && (
+        <div>
+          <div style={{ fontSize:13, fontWeight:800, color:"#fbbf24", marginBottom:4 }}>📢 Rolling Ticker</div>
+          <div style={{ fontSize:11, color:"#6b7280", marginBottom:16 }}>The scrolling bar under the tabs. Add your own messages and pick which auto-stats appear.</div>
+
+          {/* Custom messages */}
+          <div style={{ fontSize:12, fontWeight:700, color:"#cbd5e1", marginBottom:8 }}>Your messages</div>
+          <div style={{ display:"flex", gap:8, marginBottom:10 }}>
+            <input placeholder="e.g. Christmas game 18th — all welcome!" value={tickerMsg}
+              onChange={e=>setTickerMsg(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addTickerMsg()}
+              style={{ flex:1, background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"9px 12px", color:"#f9fafb", fontSize:13, outline:"none", boxSizing:"border-box" }} />
+            <button onClick={addTickerMsg} style={{ padding:"9px 16px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#f59e0b,#d97706)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>Add</button>
+          </div>
+          <div style={{ display:"flex", flexDirection:"column", gap:6, marginBottom:20 }}>
+            {ticker.messages.length===0 && <div style={{ fontSize:12, color:"#4b5563", fontStyle:"italic" }}>No custom messages.</div>}
+            {ticker.messages.map((m,i)=>(
+              <div key={i} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", gap:8, background:"#111827", border:"1px solid #1f2937", borderRadius:8, padding:"8px 12px" }}>
+                <span style={{ fontSize:13, color:"#cbd5e1" }}>📢 {m}</span>
+                <button onClick={()=>removeTickerMsg(i)} style={{ fontSize:11, padding:"2px 8px", borderRadius:6, border:"1px solid rgba(239,68,68,0.4)", background:"transparent", color:"#ef4444", cursor:"pointer", flexShrink:0 }}>Remove</button>
+              </div>
+            ))}
+          </div>
+
+          {/* Auto-stat toggles */}
+          <div style={{ fontSize:12, fontWeight:700, color:"#cbd5e1", marginBottom:8 }}>Auto stats (from Insights)</div>
+          <div style={{ display:"flex", flexDirection:"column", gap:2 }}>
+            {[["topScorer","👟 Top scorer"],["talisman","🍀 Talisman"],["jinx","🪦 The Jinx"],["mrGoals","🎯 Mr Goals (goal share)"],["mostOG","🙃 Most own goals"],["reliable","📅 Mr Reliable"],["hotStreak","🔥 Hot streak"],["shirtBattle","👕 Shirt battle"]].map(([key,label])=>{
+              const onNow = ticker.stats?.[key] !== false;
+              return (
+                <div key={key} onClick={()=>toggleTickerStat(key)} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"9px 12px", borderRadius:8, cursor:"pointer", background: onNow?"rgba(52,211,153,0.06)":"transparent", border:"1px solid #1f2937" }}>
+                  <span style={{ fontSize:13, color: onNow?"#cbd5e1":"#6b7280" }}>{label}</span>
+                  <span style={{ position:"relative", width:40, height:22, borderRadius:20, background:onNow?"#34d399":"#374151", flexShrink:0 }}>
+                    <span style={{ position:"absolute", top:3, left:onNow?21:3, width:16, height:16, borderRadius:"50%", background:"#fff", transition:"left 0.15s" }} />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          {tickerSaved && <div style={{ fontSize:12, color:"#34d399", marginTop:12 }}>✓ Saved</div>}
+        </div>
+      )}
+
+      {view === "submissions" && (
+        <div>
+          <div style={{ fontSize:13, fontWeight:800, color:"#60a5fa", marginBottom:4 }}>📇 Rolodex Submissions</div>
+          <div style={{ fontSize:11, color:"#6b7280", marginBottom:16 }}>Players' self-submitted details, awaiting your approval. Accept adds them to the Rolodex; Deny discards.</div>
+          {pendingRolodex.length === 0 ? (
+            <div style={{ fontSize:13, color:"#4b5563", fontStyle:"italic", padding:"20px 0", textAlign:"center" }}>No pending submissions.</div>
+          ) : (
+            <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
+              {pendingRolodex.map((e) => {
+                const yrs = e.startYear ? (new Date().getFullYear() - Number(e.startYear)) : null;
+                return (
+                  <div key={e.ts} style={{ background:"#111827", border:"1px solid #1f2937", borderRadius:12, padding:"14px 16px" }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", marginBottom:6 }}>
+                      <span style={{ fontSize:15, fontWeight:800, color:"#f1f5f9" }}>{e.name}</span>
+                      {e.startYear && <span style={{ fontSize:11, color:"#9ca3af" }}>Since {e.startYear}{yrs!=null?` · ${yrs} yr${yrs===1?"":"s"}`:""}</span>}
+                    </div>
+                    {e.job && <div style={{ fontSize:12, color:"#cbd5e1", marginBottom:4 }}>{e.job}</div>}
+                    {e.fact && <div style={{ fontSize:12, color:"#93c5fd", fontStyle:"italic", marginBottom:4 }}>💡 Did you know… {e.fact}</div>}
+                    {e.email && <div style={{ fontSize:12, color:"#34d399", marginBottom:8 }}>✉️ {e.email}</div>}
+                    <div style={{ display:"flex", gap:10, marginTop:8 }}>
+                      <button onClick={() => acceptSubmission(e.ts)} style={{ flex:1, padding:"8px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#10b981,#059669)", color:"#fff", fontSize:12, fontWeight:800, cursor:"pointer" }}>✓ Accept</button>
+                      <button onClick={() => denySubmission(e.ts)} style={{ flex:1, padding:"8px", borderRadius:8, border:"1px solid rgba(239,68,68,0.4)", background:"transparent", color:"#ef4444", fontSize:12, fontWeight:700, cursor:"pointer" }}>✕ Deny</button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {view === "settings" && (
         <div>
           <div style={{ fontSize:11, color:"#4b5563", marginBottom:16, fontFamily:"monospace" }}>
@@ -1964,6 +2113,10 @@ function FormView({ savedGames, players: PLAYERS }) {
       const target = new Date().toISOString().slice(0,7);
       return allSorted.filter(g => g.date.startsWith(target));
     }
+    if (periodKey === "year") {
+      const target = String(new Date().getFullYear());
+      return allSorted.filter(g => g.date.startsWith(target));
+    }
     if (periodKey === "custom") {
       // Filter to games between customStart and customEnd (inclusive).
       return allSorted.filter(g => {
@@ -2049,7 +2202,7 @@ function FormView({ savedGames, players: PLAYERS }) {
                     : customStart ? `From ${fmtUK(customStart)}`
                     : customEnd ? `Up to ${fmtUK(customEnd)}`
                     : "Custom Range";
-  const periodLabel = { last4:"Last 4 Games", last8:"Last 8 Games", month:"This Month", custom: customLabel };
+  const periodLabel = { last4:"Last 4 Games", last8:"Last 8 Games", month:"This Month", year:"This Year", custom: customLabel };
 
   const btn = (id, label) => (
     <button key={id} onClick={() => setPeriod(id)} style={{
@@ -2070,6 +2223,7 @@ function FormView({ savedGames, players: PLAYERS }) {
           {btn("last4","Last 4")}
           {btn("last8","Last 8")}
           {btn("month","This Month")}
+          {btn("year","This Year")}
           {btn("custom","Custom")}
         </div>
         {period === "custom" && (
@@ -3182,16 +3336,39 @@ function InsightsView({ players: PLAYERS, allGames, profiles }) {
     .filter(g => g.redTeam && g.whiteTeam && g.redTeam.length > 0 && g.whiteTeam.length > 0)
     .map(g => { const sc = scoreOf(g); return { ...g, gf: sc.winG, ga: sc.loseG, _red: sc.red, _white: sc.white }; });
 
+  // Mark a sub-quarter-season player (fewer than 8 games) with an asterisk.
+  const star = (name) => {
+    const p = PLAYERS.find(x => x.name === name);
+    return (p && p.games_played < QUALIFY_GAMES) ? name + "*" : name;
+  };
+  let anyStarred = false;
+  const markStar = (name) => {
+    const p = PLAYERS.find(x => x.name === name);
+    if (p && p.games_played < QUALIFY_GAMES) anyStarred = true;
+    return star(name);
+  };
+
   // ── Talisman & Jinx (min 5 games) ──────────────────────────────────────────
   const qualified = PLAYERS.filter(p => p.games_played >= 5);
-  const talisman = [...qualified].sort((a,b) => b.win_pct - a.win_pct)[0];
-  const jinx     = [...qualified].sort((a,b) => a.win_pct - b.win_pct)[0];
+  const talismanList = [...qualified].sort((a,b) => b.win_pct - a.win_pct);
+  const jinxList     = [...qualified].sort((a,b) => a.win_pct - b.win_pct);
+  const talisman = talismanList[0];
+  const jinx     = jinxList[0];
 
   // ── Goal involvement: player's goals as % of their team's goals when playing ─
   const involvement = PLAYERS.filter(p => p.games_played >= 5 && p.team_gf > 0)
     .map(p => ({ name: p.name, pct: Math.round((p.total_goals / p.team_gf) * 100), goals: p.total_goals }))
     .sort((a,b) => b.pct - a.pct);
   const topInvolve = involvement[0];
+
+  // ── Most own goals ──────────────────────────────────────────────────────────
+  const ogList = PLAYERS.filter(p => (p.own_goals||0) > 0)
+    .sort((a,b) => b.own_goals - a.own_goals);
+  const topOG = ogList[0];
+
+  // Ranked lists for the stat cards that show a runner-up line
+  const scorerList = [...PLAYERS].sort((a,b)=>b.total_goals-a.total_goals);
+  const everPresentList = [...PLAYERS].sort((a,b)=>b.games_played-a.games_played);
 
   // ── Biggest win & heaviest scoreline ────────────────────────────────────────
   let biggest = null, highestScoring = null;
@@ -3239,14 +3416,25 @@ function InsightsView({ players: PLAYERS, allGames, profiles }) {
   const topScorer   = [...PLAYERS].sort((a,b)=>b.total_goals-a.total_goals)[0];
   const totalGoals  = valid.reduce((s,g)=>s+g.gf+g.ga,0);
 
-  const card = (emoji, title, value, sub, color) => (
+  // `runners` (optional): [{name, detail}, ...] shown as 2nd/3rd below the leader.
+  const card = (emoji, title, value, sub, color, runners) => (
     <div style={{ background:"linear-gradient(135deg,#1a1f2e,#111827)", border:`1px solid ${color}30`,
-      borderRadius:14, padding:"14px 16px", display:"flex", alignItems:"center", gap:14 }}>
+      borderRadius:14, padding:"14px 16px", display:"flex", alignItems:"flex-start", gap:14 }}>
       <div style={{ fontSize:30, lineHeight:1 }}>{emoji}</div>
       <div style={{ flex:1, minWidth:0 }}>
         <div style={{ fontSize:10, color:"#6b7280", textTransform:"uppercase", letterSpacing:"0.08em", fontFamily:"monospace", marginBottom:2 }}>{title}</div>
-        <div style={{ fontSize:17, fontWeight:800, color, fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.03em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{value}</div>
+        <div style={{ fontSize:17, fontWeight:800, color, fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.03em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>🥇 {value}</div>
         {sub && <div style={{ fontSize:11, color:"#9ca3af", marginTop:1 }}>{sub}</div>}
+        {runners && runners.length > 0 && (
+          <div style={{ marginTop:7, borderTop:"1px solid #1f2937", paddingTop:6, display:"flex", flexDirection:"column", gap:3 }}>
+            {runners.map((r, idx) => (
+              <div key={idx} style={{ fontSize:11, color:"#9ca3af", display:"flex", justifyContent:"space-between", gap:8 }}>
+                <span>{idx===0?"🥈":"🥉"} {r.name}</span>
+                {r.detail && <span style={{ color:"#6b7280", flexShrink:0 }}>{r.detail}</span>}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -3261,16 +3449,23 @@ function InsightsView({ players: PLAYERS, allGames, profiles }) {
         💡 AUTO-GENERATED FROM {valid.length} GAMES · {totalGoals} GOALS
       </div>
 
-      {talisman && card("🍀", "Talisman", talisman.name, `Team wins ${talisman.win_pct}% when they play`, "#34d399")}
-      {jinx && jinx.name !== talisman?.name && card("🪦", "The Jinx", jinx.name, `Team wins just ${jinx.win_pct}% with them`, "#f87171")}
-      {topInvolve && card("🎯", "Mr Goals", topInvolve.name, `${topInvolve.pct}% of his team's goals (${topInvolve.goals} scored)`, "#f59e0b")}
+      {talisman && card("🍀", "Talisman", markStar(talisman.name), `Team wins ${talisman.win_pct}% when they play`, "#34d399",
+        talismanList.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.win_pct}%` })))}
+      {jinx && jinx.name !== talisman?.name && card("🪦", "The Jinx", markStar(jinx.name), `Team wins just ${jinx.win_pct}% with them`, "#f87171",
+        jinxList.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.win_pct}%` })))}
+      {topInvolve && card("🎯", "Mr Goals", markStar(topInvolve.name), `${topInvolve.pct}% of his team's goals (${topInvolve.goals} scored)`, "#f59e0b",
+        involvement.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.pct}%` })))}
+      {topOG && card("🙃", "Most Own Goals", markStar(topOG.name), `${topOG.own_goals} own goal${topOG.own_goals!==1?"s":""}`, "#fb7185",
+        ogList.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.own_goals}` })))}
       {bestDuo && card("🤝", "Dream Team", bestDuo.key, `${bestDuo.winPct}% win rate · ${bestDuo.games} games together`, "#60a5fa")}
       {worstDuo && worstDuo.key !== bestDuo?.key && card("💔", "Cursed Pairing", worstDuo.key, `Only ${worstDuo.winPct}% in ${worstDuo.games} games together`, "#fb7185")}
       {hottest && card("🔥", "Best Streak Ever", hottest.name, `${hottest.max_unbeaten}-game unbeaten run`, "#fb923c")}
       {biggest && card("💥", "Biggest Hammering", `${biggest.winningTeam} ${biggest.gf}-${biggest.ga}`, `${ukd(biggest.isoDate)} · ${biggest.margin}-goal margin`, "#a78bfa")}
       {highestScoring && card("⚽", "Goal Fest", `${highestScoring.gf}-${highestScoring.ga}`, `${ukd(highestScoring.isoDate)} · ${highestScoring.total} goals total`, "#fbbf24")}
-      {topScorer && card("👟", "Top Scorer", topScorer.name, `${topScorer.total_goals} goals this season`, "#f59e0b")}
-      {everPresent && card("📅", "Mr Reliable", everPresent.name, `${everPresent.games_played} games — never misses`, "#94a3b8")}
+      {topScorer && card("👟", "Top Scorer", markStar(topScorer.name), `${topScorer.total_goals} goals this season`, "#f59e0b",
+        scorerList.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.total_goals}` })))}
+      {everPresent && card("📅", "Mr Reliable", markStar(everPresent.name), `${everPresent.games_played} games — never misses`, "#94a3b8",
+        everPresentList.slice(1,3).map(p => ({ name: markStar(p.name), detail: `${p.games_played}` })))}
       {card("👕", "Shirt Battle", `Red ${redW} – ${whiteW} White`, drawN > 0 ? `${drawN} draw${drawN!==1?"s":""} too` : "Who rules the season?", "#e2e8f0")}
 
       {onFire.length > 0 && (
@@ -3296,6 +3491,11 @@ function InsightsView({ players: PLAYERS, allGames, profiles }) {
               </span>
             ))}
           </div>
+        </div>
+      )}
+      {anyStarred && (
+        <div style={{ fontSize:10, color:"#4b5563", fontStyle:"italic", textAlign:"center", marginTop:4 }}>
+          <span style={{ color:"#f59e0b", fontWeight:800 }}>*</span> fewer than {QUALIFY_GAMES} games played (¼ season) — small sample
         </div>
       )}
     </div>
@@ -3366,8 +3566,9 @@ function HowItBeganView() {
         <p style={{ margin:"0 0 10px" }}>As mentioned above, the roll call used to involve ringing around to see who was available. Often on a Wednesday night, Darren and I would ring his friends and then mine to make up 8. As the game became regular, it was an understood agreement to just turn up. If the numbers were a little high, the additional players would get split between the teams — but then work commitments or holidays would skew the sides.</p>
         <p style={{ margin:"0 0 10px" }}>Dad's Army wore white, so players knew that turning up in white meant they'd be playing with the older guys. And most of the Grapes team were Liverpool fans, so they wore red.</p>
         <p style={{ margin:"0 0 10px" }}>Then there were the outliers. Obviously, the blue contingent — refused to wear red, but didn't want to play with the whites. They wore blue, which messed up the teams. After many weeks of trying to get the blues to grow up, and asking players (via non-speed dial) to wear white for a few weeks, it all became very tiresome.</p>
-        <p style={{ margin:"0 0 10px" }}>Dad's Army started picking up injuries, and the ever-increasing number of youths meant they didn't enjoy the game as much. The game developed into the first…</p>
-        <p style={{ margin:0, color:"#6b7280", fontStyle:"italic" }}>(to be continued)</p>
+        <p style={{ margin:"0 0 10px" }}>Dad's Army started picking up injuries, and the ever-increasing number of youths meant they didn't enjoy the game as much. The game developed into the first mixed teams — so there was red, white, blue, grey and pink all on at once.</p>
+        <p style={{ margin:"0 0 10px" }}>Following FIFA (yes, them) there was a ruling to have light versus dark to prevent clashes. The decision was made: Red v White.</p>
+        <p style={{ margin:0, color:"#9ca3af", fontStyle:"italic" }}>Apparently, 1 in 12 men are colour blind.</p>
       </LoreBlock>
       <PlaceholderBlock title="⏳ Old Times" note="Coming soon — the early years and the legends of old." />
       <PlaceholderBlock title="😷 Covid" note="Coming soon — how the game survived lockdown." />
@@ -3412,6 +3613,9 @@ function RolodexView() {
   const blank = { name:"", startYear:"", email:"", job:"", fact:"" };
   const [form, setForm] = React.useState(blank);
   const [editIdx, setEditIdx] = React.useState(null);
+  // public "add my details" submission
+  const [sub, setSub] = React.useState(blank);
+  const [subSent, setSubSent] = React.useState(false);
 
   React.useEffect(() => {
     (async () => {
@@ -3467,6 +3671,25 @@ function RolodexView() {
   const fieldStyle = { background:"#1f2937", border:"1px solid #374151", borderRadius:8,
     padding:"9px 12px", color:"#f9fafb", fontSize:13, outline:"none", width:"100%", boxSizing:"border-box" };
 
+  // Public submission → pending queue (admin approves it in the Log tab)
+  const submitMine = async () => {
+    const name = sub.name.trim();
+    if (!name) return;
+    const entry = {
+      name,
+      startYear: sub.startYear === "" ? "" : Number(sub.startYear),
+      email: sub.email.trim(),
+      job: sub.job.trim(),
+      fact: sub.fact.trim(),
+      ts: Date.now(),
+    };
+    let pending = [];
+    try { const s = await Storage.get("thunade_rolodex_pending"); if (s) pending = JSON.parse(s); } catch(e) {}
+    await Storage.set("thunade_rolodex_pending", JSON.stringify([...pending, entry]));
+    setSub(blank);
+    setSubSent(true); setTimeout(() => setSubSent(false), 4000);
+  };
+
   return (
     <div>
       <ExtrasHeading sub="Past & present players — every legend we can think of">📇 Rolodex</ExtrasHeading>
@@ -3516,6 +3739,22 @@ function RolodexView() {
       </div>
 
       {/* Admin editor */}
+      {!unlocked && (
+        <div style={{ background:"#0f1620", border:"1px solid #1f2937", borderRadius:12, padding:"18px", marginBottom:16 }}>
+          <div style={{ fontSize:13, fontWeight:800, color:"#60a5fa", marginBottom:4 }}>➕ Add my details</div>
+          <div style={{ fontSize:11, color:"#6b7280", marginBottom:12 }}>Submit your entry — the admin will review it before it appears.</div>
+          <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
+            <input placeholder="Your name" value={sub.name} onChange={e => setSub({...sub, name:e.target.value})} style={fieldStyle} />
+            <input type="number" placeholder="Year you started (e.g. 2005)" value={sub.startYear} onChange={e => setSub({...sub, startYear:e.target.value})} style={fieldStyle} />
+            <input type="email" placeholder="Email (optional)" value={sub.email} onChange={e => setSub({...sub, email:e.target.value})} style={fieldStyle} />
+            <input placeholder="Job / role (optional)" value={sub.job} onChange={e => setSub({...sub, job:e.target.value})} style={fieldStyle} />
+            <input placeholder="Did you know… (nickname / fun stat)" value={sub.fact} onChange={e => setSub({...sub, fact:e.target.value})} style={fieldStyle} />
+            <button onClick={submitMine} style={{ padding:"10px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#3b82f6,#2563eb)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>Submit for approval</button>
+            {subSent && <div style={{ fontSize:12, color:"#34d399", textAlign:"center" }}>✓ Submitted — pending admin approval.</div>}
+          </div>
+        </div>
+      )}
+
       {!unlocked ? (
         <div style={{ background:"#0f1620", border:"1px dashed #374151", borderRadius:12, padding:"18px", textAlign:"center" }}>
           <div style={{ fontSize:12, color:"#6b7280", marginBottom:10 }}>🔒 Admin only — enter password to edit the Rolodex</div>
@@ -3655,6 +3894,187 @@ function NotesView() {
   );
 }
 
+// ════════════════════════════════════════════════════════════════════════════
+//  PERV — Player Evolution Rewards Vote (voted awards, admin-filled for now)
+//  Voting runs via text this year; admin enters the winners here (thunade_perv).
+// ════════════════════════════════════════════════════════════════════════════
+function PervView() {
+  const [awards, setAwards] = React.useState([]);
+  const [loaded, setLoaded] = React.useState(false);
+  const [unlocked, setUnlocked] = React.useState(false);
+  const [pwInput, setPwInput] = React.useState("");
+  const [pwError, setPwError] = React.useState(false);
+  const blank = { category:"", winner:"", blurb:"" };
+  const [form, setForm] = React.useState(blank);
+  const [editIdx, setEditIdx] = React.useState(null);
+
+  React.useEffect(() => {
+    let cancelled=false;
+    const load = async () => {
+      try { const s = await Storage.get("thunade_perv"); if (!cancelled && s) setAwards(JSON.parse(s)); } catch(e) {}
+      if (!cancelled) setLoaded(true);
+    };
+    load(); const iv=setInterval(load,20000); return ()=>{cancelled=true;clearInterval(iv);};
+  }, []);
+
+  const persist = async (next) => { setAwards(next); await Storage.set("thunade_perv", JSON.stringify(next)); };
+  const checkPw = () => { if (pwInput===EXTRAS_PW) { setUnlocked(true); setPwError(false); } else { setPwError(true); setPwInput(""); } };
+  const save = async () => {
+    const category=form.category.trim(), winner=form.winner.trim();
+    if (!category || !winner) return;
+    const entry={ category, winner, blurb:form.blurb.trim() };
+    let next;
+    if (editIdx!==null) { next=awards.slice(); next[editIdx]=entry; } else { next=[...awards, entry]; }
+    await persist(next); setForm(blank); setEditIdx(null);
+  };
+  const edit = (i)=>{ const a=awards[i]; setForm({category:a.category,winner:a.winner,blurb:a.blurb||""}); setEditIdx(i); };
+  const del = async (i)=>{ if(!window.confirm(`Remove the "${awards[i].category}" award?`))return; const next=awards.filter((_,x)=>x!==i); await persist(next); if(editIdx===i){setForm(blank);setEditIdx(null);} };
+
+  const fieldStyle = { background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"9px 12px", color:"#f9fafb", fontSize:13, outline:"none", width:"100%", boxSizing:"border-box" };
+
+  return (
+    <div>
+      <ExtrasHeading sub="Player Evolution Rewards Vote — the season's honours">🏅 PERV Awards</ExtrasHeading>
+
+      {loaded && awards.length===0 && (
+        <div style={{ fontSize:13, color:"#6b7280", fontStyle:"italic", marginBottom:16 }}>
+          No awards yet{unlocked?" — add the first below." : ". Voting runs via text; winners appear here once announced."}
+        </div>
+      )}
+
+      <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:24 }}>
+        {awards.map((a,i)=>(
+          <div key={i} style={{ background:"linear-gradient(135deg,#1a1f2e,#111827)", border:"1px solid #f59e0b40", borderRadius:14, padding:"16px 18px" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:10 }}>
+              <div style={{ flex:1 }}>
+                <div style={{ fontSize:10, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"0.08em", fontFamily:"monospace", marginBottom:4 }}>🏅 {a.category}</div>
+                <div style={{ fontSize:20, fontWeight:800, color:"#f1f5f9", fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.03em" }}>{a.winner}</div>
+                {a.blurb && <div style={{ fontSize:12, color:"#9ca3af", marginTop:5, lineHeight:1.5 }}>{a.blurb}</div>}
+              </div>
+              {unlocked && (
+                <div style={{ display:"flex", flexDirection:"column", gap:6, flexShrink:0 }}>
+                  <button onClick={()=>edit(i)} style={{ fontSize:11, padding:"4px 10px", borderRadius:6, border:"1px solid #374151", background:"transparent", color:"#9ca3af", cursor:"pointer" }}>Edit</button>
+                  <button onClick={()=>del(i)} style={{ fontSize:11, padding:"4px 10px", borderRadius:6, border:"1px solid rgba(239,68,68,0.4)", background:"transparent", color:"#ef4444", cursor:"pointer" }}>Delete</button>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {!unlocked ? (
+        <div style={{ background:"#0f1620", border:"1px dashed #374151", borderRadius:12, padding:"18px", textAlign:"center" }}>
+          <div style={{ fontSize:12, color:"#6b7280", marginBottom:10 }}>🔒 Admin only — enter password to manage awards</div>
+          <input type="password" placeholder="Password..." value={pwInput}
+            onChange={e=>{setPwInput(e.target.value);setPwError(false);}} onKeyDown={e=>e.key==="Enter"&&checkPw()}
+            style={{ ...fieldStyle, maxWidth:260, textAlign:"center", border:pwError?"1px solid #ef4444":"1px solid #374151", marginBottom:10 }} />
+          {pwError && <div style={{ fontSize:11, color:"#ef4444", marginBottom:8 }}>Incorrect password</div>}
+          <div><button onClick={checkPw} style={{ padding:"9px 24px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#ef4444,#cc2200)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>UNLOCK</button></div>
+        </div>
+      ) : (
+        <div style={{ background:"#0f1620", border:"1px solid #1f2937", borderRadius:12, padding:"18px" }}>
+          <div style={{ fontSize:13, fontWeight:800, color:"#f59e0b", marginBottom:14 }}>{editIdx!==null?"✏️ Editing award":"➕ Add an award"}</div>
+          <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
+            <input placeholder="Award category (e.g. Player of the Season)" value={form.category} onChange={e=>setForm({...form,category:e.target.value})} style={fieldStyle} />
+            <input placeholder="Winner's name" value={form.winner} onChange={e=>setForm({...form,winner:e.target.value})} style={fieldStyle} />
+            <textarea placeholder="Blurb / citation (optional)" value={form.blurb} onChange={e=>setForm({...form,blurb:e.target.value})} rows={2} style={{ ...fieldStyle, resize:"vertical", fontFamily:"inherit" }} />
+            <div style={{ display:"flex", gap:10 }}>
+              <button onClick={save} style={{ flex:1, padding:"10px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#f59e0b,#d97706)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>{editIdx!==null?"Save changes":"Add award"}</button>
+              {editIdx!==null && <button onClick={()=>{setForm(blank);setEditIdx(null);}} style={{ padding:"10px 16px", borderRadius:8, border:"1px solid #374151", background:"transparent", color:"#9ca3af", fontSize:13, cursor:"pointer" }}>Cancel</button>}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+//  TICKER — Sky-Sports-style rolling bar under the tab nav
+//  Content = admin custom messages + auto stat lines drawn from the same data
+//  as the Insights tab. Admin controls live in the Log tab (thunade_ticker).
+// ════════════════════════════════════════════════════════════════════════════
+
+// Which auto-stat categories can appear. Keys match the toggles in the Log tab.
+const TICKER_STATS = [
+  { key:"topScorer",  emoji:"👟" },
+  { key:"talisman",   emoji:"🍀" },
+  { key:"jinx",       emoji:"🪦" },
+  { key:"mrGoals",    emoji:"🎯" },
+  { key:"mostOG",     emoji:"🙃" },
+  { key:"reliable",   emoji:"📅" },
+  { key:"hotStreak",  emoji:"🔥" },
+  { key:"shirtBattle",emoji:"👕" },
+];
+
+function buildTickerLines(PLAYERS, teamGames, enabledMap) {
+  const on = (k) => enabledMap?.[k] !== false; // default all on
+  const lines = [];
+  if (!PLAYERS || !PLAYERS.length) return lines;
+  const byGoals = [...PLAYERS].sort((a,b)=>b.total_goals-a.total_goals);
+  const qualified = PLAYERS.filter(p => p.games_played >= 5);
+
+  if (on("topScorer") && byGoals[0]?.total_goals > 0)
+    lines.push(`👟 ${byGoals[0].name} leads the scoring — ${byGoals[0].total_goals} goals`);
+
+  if (on("talisman") && qualified.length) {
+    const t = [...qualified].sort((a,b)=>b.win_pct-a.win_pct)[0];
+    if (t) lines.push(`🍀 ${t.name} is the Talisman — team wins ${t.win_pct}% when he plays`);
+  }
+  if (on("jinx") && qualified.length) {
+    const j = [...qualified].sort((a,b)=>a.win_pct-b.win_pct)[0];
+    if (j) lines.push(`🪦 The Jinx: team wins just ${j.win_pct}% with ${j.name}`);
+  }
+  if (on("mrGoals")) {
+    const inv = PLAYERS.filter(p=>p.games_played>=5 && p.team_gf>0)
+      .map(p=>({name:p.name, pct:Math.round(p.total_goals/p.team_gf*100)}))
+      .sort((a,b)=>b.pct-a.pct)[0];
+    if (inv && inv.pct>0) lines.push(`🎯 ${inv.name} has ${inv.pct}% of his team's goals`);
+  }
+  if (on("mostOG")) {
+    const og = [...PLAYERS].filter(p=>(p.own_goals||0)>0).sort((a,b)=>b.own_goals-a.own_goals)[0];
+    if (og) lines.push(`🙃 Most own goals: ${og.name} (${og.own_goals})`);
+  }
+  if (on("reliable")) {
+    const r = [...PLAYERS].sort((a,b)=>b.games_played-a.games_played)[0];
+    if (r && r.games_played>0) lines.push(`📅 ${r.name} never misses — ${r.games_played} games`);
+  }
+  if (on("hotStreak")) {
+    const h = [...PLAYERS].filter(p=>(p.cur_unbeaten||0)>=3).sort((a,b)=>b.cur_unbeaten-a.cur_unbeaten)[0];
+    if (h) lines.push(`🔥 ${h.name} unbeaten in ${h.cur_unbeaten}`);
+  }
+  if (on("shirtBattle") && teamGames?.length) {
+    let red=0, white=0;
+    teamGames.forEach(g => { if (g.winner==="Red") red++; else if (g.winner==="White") white++; });
+    const lead = red>white ? `Red lead ${red}-${white}` : white>red ? `White lead ${white}-${red}` : `All square ${red}-${white}`;
+    lines.push(`👕 Shirt battle: ${lead}`);
+  }
+  return lines;
+}
+
+function Ticker({ messages, autoLines }) {
+  // Build the final list: custom admin messages first, then auto lines.
+  const items = [
+    ...(messages||[]).filter(m => m && m.trim()).map(m => "📢 " + m.trim()),
+    ...autoLines,
+  ];
+  if (!items.length) return null;
+  // Duplicate the run so the marquee scrolls seamlessly.
+  const run = [...items, ...items];
+  return (
+    <div style={{ background:"#0a0e14", borderBottom:"1px solid #1f2937", overflow:"hidden", position:"relative", height:30 }}>
+      <style>{`@keyframes thuTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
+      <div style={{ display:"inline-flex", alignItems:"center", height:30, whiteSpace:"nowrap",
+        animation:`thuTicker ${Math.max(items.length*6, 20)}s linear infinite` }}>
+        {run.map((t,i) => (
+          <span key={i} style={{ fontSize:12, color:"#cbd5e1", padding:"0 22px",
+            borderRight:"1px solid #1f2937", display:"inline-flex", alignItems:"center", height:16 }}>{t}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   // ── Auto-update: register service worker + force refresh on new deploy ──────
   useEffect(() => {
@@ -3689,6 +4109,24 @@ export default function App() {
   const [mode, setMode] = useState("player");
   const [rankMode, setRankMode] = useState("goals");
   const [savedGames, setSavedGames] = useState([]);
+
+  // ── Ticker config (admin messages + which auto-stats are enabled) ──────────
+  const [tickerCfg, setTickerCfg] = useState({ messages: [], stats: {} });
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const s = await Storage.get("thunade_ticker");
+        if (!cancelled && s) {
+          const parsed = JSON.parse(s);
+          setTickerCfg(prev => JSON.stringify(prev)!==JSON.stringify(parsed) ? { messages: parsed.messages||[], stats: parsed.stats||{} } : prev);
+        }
+      } catch(e) {}
+    };
+    load();
+    const iv = setInterval(load, 20000);
+    return () => { cancelled = true; clearInterval(iv); };
+  }, []);
 
   // ── Secret extras: reveal after tapping the club shield badge 5 times ──────
   const [secretUnlocked, setSecretUnlocked] = useState(false);
@@ -3887,90 +4325,5 @@ export default function App() {
           {/* Pixelated photo mascot */}
           <div style={{ flexShrink:0, position:"relative" }}>
             <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAsIUlEQVR4nL2cd5hdR3XAfzO3vP7e9r7a1apXy7bci4yxjbEdMCaCYKqxaTEQIIQEiDElkBASSkJMMMWGYOLYAWzjToyRq2why7Jkda20qy3a9nq9ZSZ/vLdqlkErS5zve9r36d17Z+Z3z5w5c+bMCP60YgC+EII6Q5/v+lzf2RT8s9lt0YZs2cOUiFP66pnXGaelLkDQklRcRbLgMJVzGEtXGEmW2LY3TbnkaV9rKo6f14j7okH7u7uSpbW1ckzA+1M0SPwpCqmJBFR71DzP9/zPtzaELnv9ijajpSHIvokSLXUBFs+K0xizSeVdBscLZAouWoBtSmxTEg4aRIImAoHnK5JZh4GxPFsHs/SP5F3HU78Mx4Jf2T1WePmQtumT2ag/FUADgd8eNr4UDhhfuPT0dt54Zgcv782onSM5ce7iJtHbEiGVd1m7bZJSxaetPogQkC975EseSmkMKbBMSTxs0VIfpLc1QiRokspV1LahnHzqpXE29qcrUvKVoZz/Va011F7cyWrYnwKgAfjtEePLTXH7pvddPsc/fW4Ddz+5z6i4Pled1YkBbNidYt2OJMt7EgRsgy2DGYpFl7qQRXPMxhCCouOTLXsUHZ9UycNDs3R2HRcuaSYRsShWPH/djpRx/9ohxpLFB/v6ut69dstQcroOJ6NxJxOgMRfMU8Fb32ie6rqsu+GKOd6q5a3GPc8Mi0LZ47IVrUxNldi4J8PL+zJceWob2/bnGZkqsaQjRk9zCNfX7BorkC662IYkZBuEbAPLkKQKDv3jBQzb4PWntbGwO45WWud80/vvxwesdS/u2zyvq+6qZ/emBzhJdvFkAJRU7c4B29MWFt9d0lt/49+8fZG3a1/OfPSFMd6ysoN83mF/usxLgxkuXtTI2v40YUty1pwGFDAwWaR/okhnfZCu+hBBy8CQgoqnSBVdyq4PWpOvePRPFFk2r4HzlzRTrrg0tbd7tz+yy3zgt1sG2zqjl788kN/KSYB4ogEeGGV7E8YF2YJ3iWmKOa6nL3vz+d1NV5/ZxWPr9wuUj6F9BqeKbB8rEg7aSGmQKbl0NwQpVVwMAcOpEt0NIeJBE9dXWFJQKLsMp0pEAibNiRDRkEUkaIMQPL1jkrMXN7H6glnk8hXmzJ/j/fih7ebdD20cbWlOXLVtNPPCKjDXnECIJxKgAfgLW4LnJHOVf4yH7VW9bRHCtsHAeJEz5zaypD3Cfev2kfMt5s3tZdnCPpb2ddBUFyVomUgBJcejWHYpuw4GGsfXeL6m4vh4vks6VySVzTOVTDM+lSI5lUQ4RRrDBnWxEGu2JVm5qJFrzp9FOlNi+SmLvFvv32r+/L4XprpaEpdtGs28cDpY68E9EY0+UQBNwOuJm3/pKf1vZy9tMy5Z0aJ628LKkIK9A3njiY3DYuuEwyWrzuHaN57Nst5WhGWA54NSoPTBGkkBQlaNgJiupah9F9WPpyhVPEamsrywYx+Prd3E9m07COoS/ZMVrjpvFhef0kI6W2HFaUv97927yfjve1+Yam2OXrN1f/4JTlB3PhEATcCbFZN/Iw3zn697y+nq/LkBXShWjB3DeUYmSzy9cYTmrh6+8rG3sWJBFxTLFCsOSoMQAiGOqIYG/Wrumz74/4YU2JaBDNggJNsHx/nxvU9y78NPks2X+cTblrCoK0au4LLitCXq9ke2yx/ftbYSDVsfGch4t4F+hb2eqbxWgAbgz2603uk56mef/cjl3lk9pvHMhn6xeTBHQ8Tml0/2c9EF5/Lvf/MOLK3IF8pIQyKntWq6IuIwNscsSmu01qA1oYCJDId56sWdfOyrt5GcTPLZdy6nszFItuCwcuUy9dD6EfGvP3xMCK2+MVTgM1prg6qfeFwQXwtACejTe6ILBkfz6z/2vosCbzuvQ9zx6+flZN5n1dIW7vztTnrnLedbf/tOyqkcvgbDqHXNA/1z+u9rkBp5hcb3fGKJCP37U7ztr/+NdDLFjW9ZyILOKMlsmdNWLNZbxh3/c/9yr1kqet8bKqq/pArxuPxE+RqqLbTW7B3K33rJ+QvC77ioj5/c85x0leSt53Wz9uVRikYz//Kpv6CUzKE0GFIe8p6PBZo+4u8fqg1IIbAsk1ymQF9rHbd/9UMoafKD+3fwu5cmqIsFWb9hs5iT0MZXP/Um1zTFR3oT1sepwjOOB8LxAjQAvztqvL2pKXLBjW87w7v3N783ArbFhUtbGJ4s8H8vJfmXT74d4XkorZHy1YCJQ/498hdxyDV/AOIRN1uWSS5bZOncLv7qPVdgGYpixefnjw9g2Tbbtu0Scxqk+d7V5/r5gvP1lbMSfVS78Yx5HC9A9cEPftDKl9TNqy8/RY8Oj4h0rsSKOQ1IKfjdiyOcf+apLFvQRbFQxjD+wMs9MMq+UvRh3/6Qxr7yN9M0KWfy3PCmC7CiDXQ12py9qJGf/mYPkwXFvr17xGWnd6kFc1uDA2OZjwF61Z8IoAHoe2+/9fLersTC0+bWqe27R4xT5jSC1uxPlnh+R4Z3X3EOuuwi5TS8P0DpOMfAg0985QOqno4iEguy+rJzePD5IVb0NfDWC7q579khXtqTgcKEce6KHu37vOnm1avtmoM9I4M8Y4Cra7VzFdefOr9JZ6YmdWdThJBlMJ51uHvNHpqbmzl1XhdOufIHuu7hcnSG0/979MjUH+MuhUSXHN54zhIyZcHAWI6WRID3X9bHbzaMs2H7mOhrFCIUMrvufOK+jiMKOyaZKUBxN/h9LeGWcMi8uK81ICypjeZEkP6xPC/tSTOvM8KiOd2EwgFcNUP1qrkjVbdEoZVGK3XwU/v9wDXT6nu0Imo+puO4zO1sIpGoY2SqgK8gEjRZfWE3v3hqCLdcJGBJO5WvxGfIApg5QAMgly2saqkLxGY1h/1E2BKDEwWe2TLJG1e2k8o7dLY0gjx0APjjIoRAGBJpGpi2hRkIYAUP+QRsTMtGmgZCSqSYNp61mckrHjjdjTXhcJCutmZGpooEbYNs0WVue4zOphCPvThOyDbcTIHcDFkA1VnEMcsqYA2gfHFBS11QN8VsPZau8NC6Ud56Xhe2KcmXfNoaE6D1MaETApSvyKYyVPJ53LKD57qHOdqHdmBpmQQiYcJ1CUKR8KFP4nDfsnaPBqSgq7WB/h2DaC0wpCSTdzhnYZP+1i+3Ca3VcAWGDynmmGVGANeAqr345a31IWEaQtz9xCCXntZGQ8wmlXMYHC/SVBcFX3Es2qc1CCmINyTQ9Ql838d3PXzHxXcdlFJIKTEs6+DHNA7XOq0PoayPWmxTXYyNJZeBiQItcZtUpkJj3NZtDUF2DeW2Aw7HEb2eSRcWgPrCF1aZWumuWS0RHlw3KjoaQizsjlNxFWu3TFIoeURCVlUDj9kcC4SQCCmxbJtQNEK0sZ669jYaOzuoa28l1thAKBbFClgIKQ/On4/0cMQhXw4opCYeCRMJWrieYt9UkUjIxHcVs1ojeL4KvGI+fowy41H4v/5tTSRoG4lMyWX7viyvW9GK5yl2DOfIZys0J0LYljVj1+TAnENrlO+jPA/fdfFcF89x8T0P5VcHlsPkyHYf+rM4aIdN08DzFT3NYXaP5DFMiecq0dkYxpBywZWntYWpap/BDGYlMwbYn0KGg4bcuDtNb1tU1EdtKp5i/fYkvY1BChUfwzBeMTRWB09dm/z/kULEIQODEFVHXBwSzoIjHi/QuhpYUHp6anyIB3AgUCFIhC0CpmQsXUYIITvrQyoWsdpf2jW5sPYwnxnMi4/HkS4rpUvD43k6E0Gtfc3LezJIXxEPWdVp2xH9QdVaFbJNwgEL0xD4vsJXrxq0ouqHVHnl09lXhmpqJfhK4fs+hhCEbZtw0EIKga+q/VcgQGnqogH6R/PkSi4dDUFGkiV8pWmMWWpOZ5Ri2fuElILZcfOMvnrr2mPlMxOA0xal5Cn2BS0DXfH0nr1ptvSnmd0cpuj4VDxNJGDqWrAPpRThoIUdCrBlKMmGPeMkiy6RRIRILIQpwPdVFTKA1himQXYiSTlfRGsY2zNYc4tqURet8f3qekgkHCRSF6PoK14aGNcb+vdTUZpINITya+OBUsSjQXJln5f2pOloDJHMVsgVXAp5z7zs9A6CtvHuhKHXIcUaKeWNh7+mV5cZjcJUbYPn+eo5KTnbkEIXyh6er2hPBNkwkKboakJBW2itUUoRjYTYNDDOF275X/JT45gGaCPAnDm9XHL2ci48ZQ6NDTFwXJyyg+srTFuSS2UIeworFKSQLSCEwPN8DCkJ2xYEbSolhyc27eXBpzayeesOvFJegMY1w3z42itZfdEp5NJ5EOD7ML8zzo7hHHPaI5TLPql0Gdsy6Jsd58Nvmqf3jRdX5goOj704NnmsQGYKsLpSLcUdmaL38XzZk4YhiQQMyl41BaOtPoJtWXi+Ihiw2DGa5MNf/B5ntEoWn9aM52syxQqD+3fwgx9v5gehBKcuX8hlZy/jlDmd1MXCYJrksgWC0QiGlGSLZUAQiUcplRw2Dk7w+O+38dTvN5GZ2E9nTHJmW4yGaBO2KZnKlvjGd39K0LyOPzt7Ebg+oaBNNGASEIKNu9PURSzyZY+WgMn+0YJe0hFVS7rilX/9xdaw56uHa+094RroA3I4661rDIrHx7KVixMhy++sDxm7x4u0xmzyOUk4YKF8hR0M8Q+3/oqwl6NIIw9t2k9jxGZWU5QlPU2c2idI5krs3Lqef3x+HfGGJuJ1Ca6+9GwimQLtfQECtsVYyeWRF3bqh5/8vchnc4yOjtFg+yxui9E+qx2EIF1w2TqaYyRdIhy0WNAa4pu33cP5y/uoD1nEQgGSOZezZ9fzxM4ks5rDGAL2TBTIlT2xeV/G2LA3Hd43VXp2XnPX7VNDQ5JjGExmClBC1bx7mux4tkJPY5iC41NyfLoSFrsKgqBtEgharN86wAO/W88FC7vojjVxSnuIR7bt43db99BeF2JWU4TOhjCLe5pYLjSlssOvnt9Ab3cnQa+iz2usF8IymBQme3aPsH7Dy1zQG2HF4nqkYTKRc3h2V5LhZImRdIlFXW1cvGA+2WKF7ZMZNu3czcPPbOIdV51LJGTjIwkYMK8lzONbp7hwXr12PCV+vWE0FbTkOoF4Nhas++baoaESfzQIOTOAElA9CWu5YcifCbS2DLl0TkuEeMg0do4XWNQRY2gii21HsU0TLQWb9ozy5b96B9e0R/ByOX747BZ2DY4QCscYK/jsnZggaEmClkFzXZRCxePcc87QjuOIM5bNEbZt4pUdLj5zCfc8tUm858qL+On9TxIddRlPZilWPCo+hMIhDGmxa98wF81p5fqz5iMTcVavvpxdQxMo1yMWClBRkmTeYW5zhNFUmbFMRXXUB42AKV/eX1BvAKCQ5FjhzQRg9WG2tV+53pJVCxtZ3BnXIMRk3mVhW4z6iMXjm/NEWxuwLZNyocg15y8nXhclvWcf77n5PjbnBJ/9ytcpa4vbfvEQZqlEdmyI/NQwHQ0G3772ddQHDLHfQ19w6jxRKlVAaxbPaiXfvY+6SoFV772Mv73rcUoyQnR2L8FQjFQyxbVvfgOzmmN8/RvfZtO+cb7zuev5s+ZGiqUKXqFE2DZxfc3AZJHmeIhz5zWSLjh693gBpUkDxmIwtlTXi495GnCsbowGjIGJ4v6yp/5+/d60evDFUfXdR7bz4zX9PLhhmL1TZRxPE4+GEFKgEZii6gP+z/qdbMlpfvWrOzn7wou48zdrSWfSJGSFW75/C1dcex25YAMbtveT8D0mMkUxkMxjmwYB02TXWJrhiTRxAU+8tAOvqZvT3/hWXQomqEwO8S9f+Rw5F5asPIsH7v8Fa0YKPL5juOpn+n41CGFIGuMh8mWPoVSZnz+1hx/9bje/3TSKbYgi4G+p2rwZzaFm4gf6gLE/7311Kuf8bM+UY/zVdW/2b/vHj9Ha28cvntvL7OZQbX384CwCBL949Fk+9ZnP6KUrzuTJ9VtIVRRifDeVsX4WdrfiGzbXXPchtntBHevtZESZbNu7H8MykbbFlj0jOPWNJPpmsc9KcO1H/oqBdEno8X5Kw/30ttaRSMT59W+eYsXKs/nQjR/ljgefwgjYNRrVuTZC0NcS5q61A8xfvIT//PKN5kffc5UfDNhvmxU3P8ZxLC7NOJhw6aXLI5WKf87f3fAm/voj14g3nL2YO//hA6xYtpDNgxmCtsH0SzSkpFwsYQUjXHTppcKwwhiROKH2XmzbZmzfOJdceD7PDUyx6JTTedeNf0l0yXzCdVHS2RxIA6RkKp3HCgQIz+/j3R+9kc6+hTixVgKRCFLBn1/+Ru5bu5n6rtloGeTiN1xORRl4xUp1JZDqNDJgGjy+eZRLLzqL//ry9VxxziL+7uOrxSffeyXFinfz5WfOjdcgHnNkYSYAJaBf+O1LZ3S21837i9efoZ5/+iX52Nqt2KEgX/rQWxjMKnL5IlpphBD4ShEMB2lIRCgUiijls7SvC2nZxE99PfGOLlrOuJR42yy6O9o4fU67wPNJpfPVgKmoTudMQ5LOFcH3WdjRQG9nG+FwhPDy1xHtnEXnOZdht81m4exutNIUCkXqYmHMoIVSurZor5hM58npIF+8/irQmsd/v5Nn12yU1152tmpvqWt8YeOus2bK5ZgvXFXtB2R8liye3aFTpYr//f96gE//0+18+tt3sXTFfN78uhXsn8zU7qiG3aUhufjUPh649z4tpcEZS/p454WnQOMsope8G902nw9ccS7L53WS3bcDLIuJTI5ENFzNl1GKumiI/ckMWDbp4d3M7W7lo1evglCC8EXvxOs9jTec0seV552ClJIHf/1rLls5D4Sozj9Fde49nsrxrivPp6Onnc9+71d88mu38R//dT+TuaJa1NuuMxXmI0S1rccoM/UDAaLxeFTEfJfPXrgE/+JTePcPH+Rnczv5wJsv5GPfvBPHcZEIkFDO5HnXVRfyqe/cJW677Qf6uutuEJ9411t500VnMLh/ip72ZoTy9BP3/EycGcvjuyHGkxm6W+rQng8CulrqeWTdVrQC20nz6P/eri88/0qxauUytvTvozERYcWCBYDgttt+gBrdzJ9/+GpK2aomG0KQzZcIBAN84OoLue3O3/DI/z3Lz65/I7ZSRJWrg+GQcCEyUxjHA9CpuB5xyxAjpQrNjUGWzWrli7fczU/+7j3UxcLkSmUSQQulqklCynX5+l9ew7fuvFd88vlnOeXMc+nsasetlLn/iYe1l+zn8p4oMt7DRDJHqeLS09qA43kIoK+9kVyhRCqTJ4ymdfwlccd3ntehlnli3oIFJLMBfrZuLRufe1q3MCm+dP1VuOVKrboaaUrGUllmtzfh5At88dZfctH8LuqDAaZSWXoiIVEqOwSgVDpZANdU64IF+0bGkxSEEPWxMM/0j1J0fT584XLufnQtMcskV6xQH7JBK4QQKF9hCMHnr38zO3YNsGHHE+zZ6hIKWpzT2yqagnZVU6IhNm/qpzEeIZaIUEjnAU1dXZRoKMC2vfs5a/kcEsCfd1hiPDTO9mc3USq71MWCfPC8bjGv7wzKuUKt61Yz55CSyWyRlqDJf9+7hg9csIwdY2me2j3MeX0d5LQQI+NJDBhEw5oZuDIz0UAFmnqbTf2DY/7+omt0N9froY17xOKOBt571gK+/tuNpLL5aoaplGj8WgxUoDQU0jnmdbczf86sWmCszMCm7fimRUvfLIyAzZoXd7ByQc/hVkgKlvd18Nj67frcs5eI5vl9jG7ZSWuhwFmvPwMiIVAa7XgUMnmkFFUPajqwKiXJbBG3XCFsGbx1xUJ+9OxW9k1maTr/FL05mTMGhifctnhg865sBU6CI10DiBiu6J0TydLLT2zcqWML+lTIkvhaILTm8iW9lCouuWKpGr87JDdIUM3MKldcCpkChUye8YkUiZ4uuhbPJWhb/P6FHazd3M+bLjoVN1dCSoGUEjdf5JqLV/LYupfF02u3EA4F6F6xmERvN+OTKQqZPIVsgbLjYEh5GPvpVblUvohtSC6e24GsRcZDAYvggj712PMv60zO3bgzU+6n5q6dDICsAkMIqUyDn9/1wJPCCUX0uWcuZSKVJVt2WdQUpzlsM5bKgZS1xe8DDIFqtzIMgRSCusZ6QtEwquJQ9hWfu+UXfOadb6A5EcbxprUXHM+npS7Czdf9GTff+isKro+uOITjURJNDUghqlp3aEn60JIFE6kczdEgTSGbkuszksxx4arTKflS3/ObtSJoy58KIfSqk+hIswZ80GJ5X/uPXtw6NPXje9bIZZeeq1aeuYz1w5MEtCJkCMbTOTCMg2mAR5Fp2+h5PsFYmEee3kRnWyOXvv4MSsUKpmmgaxkIpmlSKlV43UWn0tZcz2PPvUwwFsbzfJQ/HXE6mKV0eD5EtSckM3mipoHl+zw3MM6pZ5/CsovOUP/x34/K7bvHhk8/pe8ngFgzwzzB4wmoGmt2jE52hq3PffunD35/1WmLnevecZm9aVM/luHRWB9nbDJdHUAOA3aUpwnQPmBZ7BidojseprR7D5lCmWhzI3YwiEBTLpYpjE9CJk1PXYTt+8bAttGqgJBm1eE+JO/wAEZR+64hmcmxrKMB0drC/KZWTlsxn/Xrtvm3/M+jVjxifebh53dlOY4NOcfjxviAMVr2bm303Nff8KXvv+2nX73RWba0z8I2Re+inWzfPQCu+8rc5yNFg2FKdKlEMJPixa272P18AtfzaW5M4AZCIMAuFxmfyjKsNHt37uFcswdnbAIzFEbXuvo0sINSXYozDYNUOs1kKsv8N11A/eJ51FsG/QNj7o1fu80q5Mu3T7ji5xznbqbjzg9USssr3rHqvTv3jN57zSf+1f7Rr54QyWSe5roYyWyBTL5Qy185ihxin6SU9D+7gatfdzrlaIL3/PQx/vq+57jnhV34ySlUMsmvN+7l079+nuvvXINf38Dqay5h9/MbcUtlpBSHWwlNbQ21lqQgoFAoUSgU6e1owfV8/ufh59Xqv/6WtXdw7Jdf+fcPfvCQPOkZy2tJThaAvuuuu4yPvuttH/cUH+npapxTdn3R2RARP/niDcSjseqoeGBKdbCR0yGmYjqLV6pQP6udDZt3sG7tWpKZHI9u3k9TJIIQgnS5xOsWtTC3r4dly5cxt6eT4kQK13Wpa2vG9/wjtL26XCqFpFAsMJzM6ms//33R0dZMvlhSu/uHpIBvv+k9H/zMrbfeqjmOMNaJAHjwIULQnbB+lAjI9zdHTb9sRIwf/v17iQUDtLU047heNfvqkBL1gR4nGJtKsm9oCK0VlXKFqfEx3EqF/vEsGpjbVkc4EqG5vR2lqlrb0dFOe3NTNVSuDrF3NQ7Tq8KGFPz6yd/zue/+L/VBCAcsfyznGSWlz++fKD/9Wtt+PDYQavaiLxG4WBrqU4WKmhswxIJLlrXqtnjAuOP5UQZGJzl32XzKlQqmaR72fqfzf7SGXXv3Mj4xgWVZ1UR006S5vQPP82hqqeA4DlqaxBJxSqUyoXAY5fvsGxphairJvNm9hAJ2DWLt+VRDaflCkWDQJFmoELXg2vPnoJQSj24e08/tSt3REze/jqH3DKT8RznOLny8ADVAGZUKanHlOfMaOL23zguY0kQIhO8yma8wlU6TSNQRsG08Xx1i46tatGtwH2Nj49WF9Ewa0wpQKhYIBIMoXxEMhzFDYUqFAqVCEc9z0VrjOg6xeALXddm2q5+lC+ZiGuZ0tRBUQ2mWZTE6Nsbu4UniIRNPKXJFV54zt4GGiN2zbSR3y3iu/HvgYY5zX/HxAlSAHMm4Gzoj1vdGUuWPNEaLZixoYZsGiZDJupd3c+HSWQRtm0KpRCgQrPp1gGEYJDNZstkc0XiMyYkJQsEgsWiEQEsjtmVhGLKquVSDoY7j4CtFuVyhVHbIZLJ0dXdSLBYZHpugr7sTrxa9kUJQcRwyuTyhUISXtu+lOR4kV/KQUihDQCxkyrzj+64vPllr03GZs+MFCLVxYLjgfsxRampoqvQ2X+uOJV3x6OzmCBu2DRKPJxgZnyASDhENh3Fd78Cd6UyWcDhEsVhiVlcHBU+QLLpUyh4lp4Ln+bVMBIE0DExDEgqYhGybukSU1rYW0ukskUiETC6H63kHRn2lfMLBEMP7xyh6msHRKd6wqI7fbB4nW3IlwGSussvz+Zvxkv8UVe07ro02rxWgBpgo+TetXr36i4/ec/cXLEPcNK8t5j+1a5+5btuAbo1aor2lmf2TU9TFYgQsC9f3KZYraOXjIfnZk9v1yERG1EVDRMMBAoZBKGhW21UzluWKS8XzKVZckpkCjfUx/Y5VS3AdR/i+wvU8AraN1pqK65LK5elsbeY7dz2KVynT0RBW7s6U2DVWvDlg83/B+vaN46OjRV7jkQCvBeC0CMC+++67K/UBRlJFV9RFAsyqt/mP/3lU3PLpa0mmM6QyGTpamsnk8qSyOSpOBYkmnmjk6gtOFafN6yIYtMA0IVDLL1S1dk1vD3Mc8BWe47Fh15AIB0yK6Slc1yOZztLT2c7uwX3UJxKMTU6RSMR44OmXWdwRQ2vIlFwRDPO/yTxbGR0VnICjAE4EQE11LVWEbPvx4VRZ9Y/nxRlzmtUPf7tb/t+GXf5ps5uNWDROvlhke/8eQqEQlXIZy7JY2N2KHbAolxyKeQ/f95nYM0h2/wReuVKN4tg28Y5WWufMqiasCThjXhdKaV7IpnAqJYb2j2HbFsFAgB17BuhoaeDWe9YwOZHkL94wz316x6SVyjtbYs09e5L5AZMZ5gG+mryWvXKHSnVQyTk7HNf/3GMvjxt7JwsyGjL9b9x+vzE4kVIBy9Dbdu9FKUUum6WYLxAMBXF9n1LJAVENd0lAuBVCQZNoPEQkFiQctrCkxpASWXPMi2UHx/MJBgMUC0Vcp8Lg8Ci5YolQwOS5l/vVzx963j9zbqN+ZueU9dyuZDFgyA8MDAyUeU3bew6XE+JIHyISUB1R88Om5CbbNmLpTOXp5Qs6Lv/Kh67ycV1DWAFKhTwIQSgQYMXSJSilsEwDpTVCSKQh8T0X7VdXGKVhIE0T5fkH9hErv+qm7B4cZHh0P77nEYnFMVCkCiX1hR88JJPJDIGArVL5yu9MU/7dUNZbx2u0eUdr8ImUqibmvf9ERJYWK961K0+d+/aN20ceufnW+42S6yqhPCw7QLlUIhYJk87lKDuV6rSkNo/1Pa8K0rSQpgkI/ENGcCkkGhgeHydWc6xD0Sh+pUSu4qiv3vaIHBhOrjFs+61TqdKK/UX1+pMBD048QKglag9mMqmRnH//w8/vyr7n6rPf8sKWkaf/6Y7HxUQy5RsonIpDvK6OTC6LZZqMTyUxjGoQVtRgTscDdS2krbVCGpKpTBrDkPieR8l1q6l0UjCZyfs3ff9+sXNw8unFcxdftXOi9Mtxl01Ue9pJOYDnRHfhI58tTwe5Hty5DfZ3i2XnxvpExLvpfZea3U1x7EicxroEAcvCMAwi4RDlikPAtvGVTzgYRCtV69oCx60OMkop0tksTQ0NbNnVj6lctg9N8rU7fuvmMjkrFAretHOy/A+rILimuv/jpJ1cdDI0cFo04EeruiTGs27w3MU99DYl+OR3H2DPZAGT6qqdq3waEglSmSymaVAolXBd7wA81/VIZ3MEbItMLk8iFsXxqiAb4mGe3TbEp/7jfpa01on5nU0kM2WL6gv0OInw4OQCPEwcX6u6gMWP3ncJZ/W18Ynv3MOj63fqSMimqS5BJp9HCIllmCjfR2tNtlCgUCqh0ZQr1TwXaUiy+QKNiRjRWISfPfYin/v+I7x15Ty+9RerkAh8QeWP1+jEyMkGKAATpDYl+bLrITzFN1efxzvPWcCXf/Qb8YUfPoCjBEJoulobKZSKGIZRzTGsOLiuh+t62LZFKpulo7kBQ2qKvtDv/+pP+PYdv+Xzbz6Dm65YSalUwdcaCQWqPcDk5JqpE+JIv5oYgL8Gyn2tLS1TE2NzjUBAO74WpbLLZy49laVdTXzlV8/yuxe28/ZLVrL6svOoD1tEghaJ5iYShWI1gmPZeJUKQ+OTpCZy3PnQU/z4vieFrRQ/vuESzp/dRjKTJ9bSSCQRx3cnW7j5ZrnmS18qH1qXk9HIk/F2pqdIXlc83iB17jO2ZV2fK7hNb7niXP31t54v9r60BTMYIBG0GM2X+eGTm3loYz8lBe3N9XQ119HS1EAsaKN19byDdL7AwMg4Q2NJQhKuXjmf9527mMagTaZYQRqCvgvP4dov/1g/+/wWHYlYWxzH+6mrw7eN5vOTtTod9/EmryYnUgMPgAO8rrrgKlPlbwtEYrOlEBSTju5sqhPxxfMJ75/ASSbJlAX1tsnNV57JBy5cxobBCTYPTbBnMsP2zRM4vo9SmoApiQQDrGyr50PnzOeM3jZaI0EKZYdc2UGgaFy0mEBDHS31cVEsa1FfH1hqmIF/NkqFT3TXWZ/bl3Z/ckibFSdocDkRGihrz/EB2tvbw1Zh4v2G0N8IROuCoeZeNzO802yMBcQdX/84s9vqqFRc9r/wEpV0Gmnb+J5PwJQELRPDNFAaXF/h1/xAQ8rq4YtSonyfkuPh+NVtsMpxaFw0n8SsLixD8MKuEd5/039Sqngq3jFXlZPDppNP4inxdV+H/nkom03W6j2dCfqaQB7vIDKtbdPOqd/VEOrsiZufDRTHNtqm+HfDDgYDjZ3KMISVL1XEJ95zJfP62ikXK5iGQftpywg21qMq1UV0T0O27JDMl8kUypQr1Y3XvudTqbgUShVS+RKZkoNX3Y+HchwaFs6jvrcbfI9SscIZK+Zy7VXnkS2UpGEaZqC+XQkzoGxT/q0lCptmxcQ/zEoE+movfPqoE4PjVKYZn5lAtQtMr2SpWQnrtN6YcYvlOZuDAftr0aauuYGGLh9haCGk1EAwEuPRZzaCp6rLkEohpUHHaSuIzerCq1TQfnUbl2lUtU0c2NJfneVJITAMWU1acj00mpbli2mY3YNyXKC6E90rVHhm/VYi8fpqXowQUkhTBhq7/WhLT0coHPm8gfdST1zc3hMzz5lWgFqbZgzyWAEeCs6D062ehH11b1w+aAq9LhiNfiTS0l0Xap/n2YkWZYWiBtoX2q+mXjS1dfLw05u453frCdcncLzqRkGUonXJQtpWLMeKhKv7gh3nlXuCqR4+Mb2LPdhUT9dZp5Po7EA5DkiJ6/mE6qI88MxLrNu8m/qWNpTyQVXLMgMhw4rW61DrHC/a0hsJR+vea5jimZ6YeKQnYV8Dq6ZDXDNyf/7YRdNzyKp9i0abLFG+Vgp1g2may6xwHCtSjxGKeUIIA62E1gphmOT378UKRQnEm6qZbLkUfnY/d37z06xY0EUuWZ11CDTStFC+T2FikvzYOJVMrgayap6ElBi2TSARJ9bRRqS5sZrOpnwQAtf1icUj9I+lufqj/4RjxIg2tlbXUvJp3EKGSGsvWnnV5U9haI1WfrkgvXxSOIUsvudu1Ib8Xk4mfj41NTV9AMWhUGcE8HBw9fWzAir7YYG+zrICbWakDitSr4xASANSayWozVenc5K9cpHS1DDRjjloXT1JKDsxiulk+c5NN3DJ2Utxsjkcz69mVwmBtKrLn77j4FYqqFoERlomZiCAGbBBg/K8AxusBRCuj7Glf5Qb/v4W9mdcGrtm47kO0rDIj+4mkGjCCserL2Q6b1BQ3fqA8H2nLLxCUrr5NK7j7NFC/KejQj8ayeWmajxe1Y88GsADF3c3hjqE63zKgOvtYLDOjDRgRut8wwwIUHJaQw4uak/nNGqEYVKaHEYrj3BLL8qrYFo2+eQk+akRbvjz1/PRd1xGY30UXSxTdlx8paoRZ+Ng4LT6uGoXVkodWJC3TAM7HMRXcMdDz/K17/8Cz4hQ395dhWfaVNLjeOUikbaeamzxkNaKGsmamQQhlO862iukDS+fxCmXRhTyu1kjdksqlcpwMP3rsFH7SIA1eIvtWYkdH5eoz9iBULMVa8SK1HvStAyt/EMyJw+//cgNZgJBfv8ejECIUFMnynUwTAvfKTM22E9XS4x3XHEeV16wgnmdzdUTLX0fPL+2o10dyHA1DIkwTLCMarZVOseaDTv4yT2/47lNe2nqmEUwljgAzy1mKSdHibb1gZw+Z1EcVWMO5DIIiRBSKc9Vbi5puvkp3Ep5jxLGlwcy7u1HKtiRBCSgqg6w803Ltk+zY01Y8UZPGjVw+mAKxZFG4TANPAJmYf8eDLsKcVoTTNMgn06SnhwjHjRYOq+bM5fNYcmcTrpbGqiLRQgFLIQQlMou+XKZsWSWnYP72bB1Lxu27mFwLEsoVk99SytaC3zlVeEVMpSTo4SbZ2HYAbQ+/AiWV4fIgZwTIQ3tu47v5iZNJzeF57q/9YzQJ4ZShU2HQpxWSwn4s+L23xtSfSUYq8eua/MMK2CgfKEPJrK8AtqRung0aysQFKeG0J5HqKkDaQXRvocwJIY0cMolcukUlVIRoV0CZnUNOGibSCEoOT4V16Ps+HhaYNohovEE4Vj1tCbf86DW5SvpCdxillBTVxWe779q3Y8K8DCQEiGl8ipF7abHjXI+VXR9+fGhvPujaYgHlva64ta/Bk3xqUBDhwrEm7TWykCpg3boKGAOVkSg0TWggkMTzg4AlgZOdgonO4UViWPFGpGmia51U2kY1UFIK3zPx/dcfL96mJo0DAzDxDBNZG3rlq/86r1CgpD45QLl9DjCMAk1tiOERGt1RG0OG0OOKkcDKaREI3wnO2mUU6M4rvrEvpz3HcAQAD311rWWEHcEGrvdQKzB1L4rqsPUKwt+JT59WKWOVtkDFTEMlOfiZCbxKyWMYBgzHMewgweuPhDSh0MO19EHBqfaD1XYSuGVC7iFDNr3sOONWJFE1b2pvcqjQRFHb8zRAR5Wf0s5+aQuTgwaFaUuHs74j4v2aLTJlqUXIvUtnYHGTrTnSiFf6V//gTKPXQ7aF3y3gptL4ZVyCCkxQ3GMYBhp2jVNPKK0mtuhfA/lVPArefxyEQwTK5zAjiRAisO67NHMyjFr3tGuUQphmH5latjIp8c3upHWc/8fF74OEJ0KtEoAAAAASUVORK5CYII="
-              width="76"
-              height="76"
-              style={{
-                borderRadius: "50%",
-                border: "2px solid #ef4444",
-                display: "block",
-              }}
-            />
-            <div style={{
-              position:"absolute", bottom:-4, right:-4,
-              background:"#ef4444", borderRadius:"50%",
-              width:18, height:18, display:"flex",
-              alignItems:"center", justifyContent:"center",
-              fontSize:10, border:"2px solid #0d1117"
-            }}>⚽</div>
-          </div>
-        </div>
-        <div style={{ display:"flex", borderBottom:"1px solid #1f2937", overflowX:"auto", overflowY:"hidden", scrollbarWidth:"none", msOverflowStyle:"none", WebkitOverflowScrolling:"touch" }}>
-          {["player","team","form","h2h","insights","rankings","compare","pick","registry", ...(secretUnlocked ? ["extras"] : [])]
-            .filter(tab => tab === "registry" || tab === "extras" || !settings.hiddenTabs?.[tab])
-            .map(tab => (
-            <button key={tab} onClick={() => setMode(tab)} style={{
-              padding:"9px 14px", border:"none", background:"transparent",
-              color: mode === tab ? "#f59e0b" : "#6b7280", cursor:"pointer",
-              fontSize:12, fontWeight: mode === tab ? 700 : 400,
-              borderBottom: mode === tab ? "2px solid #f59e0b" : "2px solid transparent",
-              marginBottom:-1, textTransform:"capitalize", letterSpacing:"0.03em",
-              whiteSpace:"nowrap", flexShrink:0,
-            }}>
-              {tab === "player" ? "👤 My Stats" : tab === "team" ? "👕 Team" : tab === "form" ? "📈 Form" : tab === "h2h" ? "⚔️ H2H" : tab === "rankings" ? "🏆 Rankings" : tab === "compare" ? "📊 Compare" : tab === "pick" ? "🎲 Pick" : tab === "insights" ? "💡 Insights" : tab === "extras" ? "🔓 Extras" : "➕ Log"}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div style={{ padding:"18px 16px", boxSizing:"border-box", width:"100%", overflowX:"hidden" }}>
-        {mode === "player" && (
-          <>
-            <input placeholder="Search player..." value={search} onChange={e => setSearch(e.target.value)}
-              style={{ width:"100%", boxSizing:"border-box", background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"10px 14px", color:"#f9fafb", fontSize:14, marginBottom:12, outline:"none" }} />
-            <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:18 }}>
-              {filtered.map(p => (
-                <button key={p.name} onClick={() => { setSelectedPlayer(p.name); setSearch(""); }} style={{
-                  padding:"5px 13px", borderRadius:20,
-                  border: selectedPlayer === p.name ? "2px solid #f59e0b" : "1px solid #374151",
-                  background: selectedPlayer === p.name ? "rgba(245,158,11,0.15)" : "transparent",
-                  color: selectedPlayer === p.name ? "#f59e0b" : "#9ca3af",
-                  cursor:"pointer", fontSize:13, fontWeight: selectedPlayer === p.name ? 700 : 400,
-                }}>{p.name}</button>
-              ))}
-            </div>
-            {player && <PlayerCard player={player} maxGoals={maxGoals} maxWins={maxWins} maxGames={maxGames} />}
-          </>
-        )}
-        {mode === "team" && <TeamPanel teamGames={TEAM_GAMES} players={PLAYERS} profiles={playerProfiles} allGames={allGames} />}
-        {mode === "form" && <FormView savedGames={savedGames} players={PLAYERS} />}
-        {mode === "h2h" && <H2HView savedGames={savedGames} roster={fullRoster} />}
-        {mode === "pick" && <TeamPickerView players={PLAYERS} profiles={playerProfiles} allGames={allGames} roster={fullRoster} />}
-        {mode === "insights" && <InsightsView players={PLAYERS} allGames={allGames} profiles={playerProfiles} />}
-        {mode === "rankings" && <RankingsView players={PLAYERS} />}
-        {mode === "compare" && <CompareView selected={compareList} onToggle={toggleCompare} players={PLAYERS} />}
-        {mode === "registry" && <RegistryView onGameSaved={handleGameSaved} savedGames={savedGames} setSavedGames={setSavedGames} settings={settings} updateSettings={updateSettings} />}
-        {mode === "extras" && secretUnlocked && (
-          <div>
-            {/* Extras sub-nav */}
-            <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:20 }}>
-              {[["began","📖 How It Began"],["affil","🔗 Affiliations"],["rolodex","📇 Rolodex"],["notes","📝 Notes"]].map(([id,label]) => (
-                <button key={id} onClick={() => setExtrasMode(id)} style={{
-                  padding:"7px 14px", borderRadius:20,
-                  border: extrasMode===id ? "2px solid #f59e0b" : "1px solid #374151",
-                  background: extrasMode===id ? "rgba(245,158,11,0.15)" : "transparent",
-                  color: extrasMode===id ? "#f59e0b" : "#9ca3af",
-                  cursor:"pointer", fontSize:12, fontWeight: extrasMode===id ? 700 : 400,
-                }}>{label}</button>
-              ))}
-            </div>
-            {extrasMode === "began"   && <HowItBeganView />}
-            {extrasMode === "affil"   && <AffiliationsView />}
-            {extrasMode === "rolodex" && <RolodexView />}
-            {extrasMode === "notes"   && <NotesView />}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+              src="data:image/png;base64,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
+Displaying App-code.txt.
