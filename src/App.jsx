@@ -327,7 +327,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-14";
+const APP_VERSION = "2026-12-02-19";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -1281,6 +1281,22 @@ const PLAYER_NAMES = [
   "Ade","Alex","Andy","Ben","Ben R","Brian","Brian Mc","Callum","Chris","Conor","Crosby","Crosby's Bro","Elliot C","Gordon","Green","Harry","Hase","Jack","Jack L","Jack R","Joe","John D","John S","Jon R","Jonah","Jude","Kieran","Kofi","Liam","Mark","Matty","Miles","Nick","Paul","Paul Mc","Pring","Rob","Roy","Sam P","Sam R","Sam T","Shaun","Smith","Spud","Ste","Tommo","Tony","Will","Zak"
 ];
 
+// Fixed PERV award categories (order = display order on the PERV tab).
+const PERV_CATEGORIES = [
+  "Most Improved Player",
+  "Best Player",
+  "Best Passer",
+  "Miss of the Season",
+  "Goal of the Season",
+  "Pundit Award",
+  "C##t Award",
+  "Sunday League Award",
+  "Big Time Charlie",
+  "VAR Award",
+  "Cole Palmer",
+  "Tasmanian Devil",
+];
+
 function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, updateSettings }) {
   const [unlocked, setUnlocked]   = useState(false);
   const [pwInput, setPwInput]     = useState("");
@@ -1340,6 +1356,37 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
   const addTickerMsg = async () => { const m=tickerMsg.trim(); if(!m)return; await persistTicker({ ...ticker, messages:[...ticker.messages, m] }); setTickerMsg(""); };
   const removeTickerMsg = async (i) => { await persistTicker({ ...ticker, messages: ticker.messages.filter((_,x)=>x!==i) }); };
   const toggleTickerStat = async (key) => { const cur = ticker.stats?.[key] !== false; await persistTicker({ ...ticker, stats: { ...ticker.stats, [key]: !cur } }); };
+
+  // ── PERV awards — fixed categories, admin fills in winner/2nd/3rd/blurb ─────
+  // Stored as a map: { [category]: { winner, second, third, blurb } }.
+  const [perv, setPerv] = useState({});
+  const [pervSaved, setPervSaved] = useState(false);
+  useEffect(() => {
+    (async () => {
+      try {
+        const s = await Storage.get("thunade_perv");
+        if (s) {
+          const parsed = JSON.parse(s);
+          // Back-compat: older array format → convert to the keyed map.
+          if (Array.isArray(parsed)) {
+            const m = {}; parsed.forEach(a => { if (a.category) m[a.category] = { winner:a.winner||"", second:a.second||"", third:a.third||"", blurb:a.blurb||"" }; });
+            setPerv(m);
+          } else { setPerv(parsed || {}); }
+        }
+      } catch(e) {}
+    })();
+  }, []);
+  const setPervField = (cat, key, val) => setPerv(prev => ({ ...prev, [cat]: { ...(prev[cat]||{}), [key]: val } }));
+  const savePerv = async () => {
+    // Keep only categories that have at least a winner; store in list order.
+    const clean = {};
+    PERV_CATEGORIES.forEach(cat => {
+      const a = perv[cat];
+      if (a && (a.winner||"").trim()) clean[cat] = { winner:a.winner.trim(), second:(a.second||"").trim(), third:(a.third||"").trim(), blurb:(a.blurb||"").trim() };
+    });
+    await Storage.set("thunade_perv", JSON.stringify(clean));
+    setPervSaved(true); setTimeout(()=>setPervSaved(false), 2500);
+  };
 
   // Load profiles, merging stored over hardcoded defaults
   useEffect(() => {
@@ -1555,6 +1602,7 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
         {btn("💾 Backup",   view==="backup",   () => setView("backup"), "#34d399")}
         {btn(`📇 Submissions${pendingRolodex.length ? ` (${pendingRolodex.length})` : ""}`, view==="submissions", () => setView("submissions"), "#60a5fa")}
         {btn("📢 Ticker",   view==="ticker",   () => setView("ticker"), "#fbbf24")}
+        {btn("🏅 PERV",     view==="perv",     () => setView("perv"), "#f59e0b")}
         {btn("⚙️ Settings", view==="settings", () => setView("settings"), "#a78bfa")}
       </div>
 
@@ -1836,6 +1884,39 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
         </div>
       )}
 
+
+      {view === "perv" && (
+        <div>
+          <div style={{ fontSize:13, fontWeight:800, color:"#f59e0b", marginBottom:4 }}>🏅 PERV Awards</div>
+          <div style={{ fontSize:11, color:"#6b7280", marginBottom:16 }}>Fill in the winner (and optional 2nd/3rd + blurb) for each category, then Save. Categories left blank won't show on the PERV tab.</div>
+
+          <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
+            {PERV_CATEGORIES.map(cat => {
+              const a = perv[cat] || {};
+              const fs = { background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"8px 11px", color:"#f9fafb", fontSize:13, outline:"none", width:"100%", boxSizing:"border-box" };
+              return (
+                <div key={cat} style={{ background:"#0f1620", border:"1px solid #1f2937", borderRadius:12, padding:"14px" }}>
+                  <div style={{ fontSize:12, fontWeight:800, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"0.05em", marginBottom:10 }}>🏅 {cat}</div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    <input placeholder="🥇 Winner" value={a.winner||""} onChange={e=>setPervField(cat,"winner",e.target.value)} style={fs} />
+                    <div style={{ display:"flex", gap:8 }}>
+                      <input placeholder="🥈 Second" value={a.second||""} onChange={e=>setPervField(cat,"second",e.target.value)} style={fs} />
+                      <input placeholder="🥉 Third" value={a.third||""} onChange={e=>setPervField(cat,"third",e.target.value)} style={fs} />
+                    </div>
+                    <input placeholder="Blurb / citation (optional)" value={a.blurb||""} onChange={e=>setPervField(cat,"blurb",e.target.value)} style={fs} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display:"flex", alignItems:"center", gap:14, marginTop:18, position:"sticky", bottom:0, background:"#0d1117", padding:"10px 0" }}>
+            <button onClick={savePerv} style={{ flex:1, padding:"12px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#f59e0b,#d97706)", color:"#fff", fontSize:14, fontWeight:800, cursor:"pointer" }}>Save all awards</button>
+            {pervSaved && <span style={{ fontSize:13, color:"#34d399", fontWeight:700 }}>✓ Saved</span>}
+          </div>
+        </div>
+      )}
+
       {view === "ticker" && (
         <div>
           <div style={{ fontSize:13, fontWeight:800, color:"#fbbf24", marginBottom:4 }}>📢 Rolling Ticker</div>
@@ -1932,8 +2013,9 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
             </button>
           </div>
 
-          {/* Tab visibility */}
-          <div style={{ fontSize:11, color:"#4b5563", textTransform:"uppercase", letterSpacing:"0.08em", marginTop:20, marginBottom:8, fontFamily:"monospace" }}>Visible Tabs</div>
+          {/* Live tabs — off shows "Coming soon", the tab stays in the menu */}
+          <div style={{ fontSize:11, color:"#4b5563", textTransform:"uppercase", letterSpacing:"0.08em", marginTop:20, marginBottom:4, fontFamily:"monospace" }}>Live Tabs</div>
+          <div style={{ fontSize:10, color:"#4b5563", marginBottom:8 }}>Off = the tab stays visible but shows "Coming soon". Flip on to reveal it.</div>
           <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
             {[
               { id:"team", label:"👕 Team" },
@@ -1941,14 +2023,19 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
               { id:"h2h", label:"⚔️ H2H" },
               { id:"insights", label:"💡 Insights" },
               { id:"rankings", label:"🏆 Rankings" },
+              { id:"perv", label:"🏅 PERV" },
               { id:"compare", label:"📊 Compare" },
               { id:"pick", label:"🎲 Pick" },
+              { id:"began", label:"📖 How It Began (Extras)" },
+              { id:"affil", label:"🔗 Affiliations (Extras)" },
+              { id:"rolodex", label:"📇 Rolodex (Extras)" },
+              { id:"notes", label:"📝 Notes (Extras)" },
             ].map(t => {
               const hidden = settings.hiddenTabs?.[t.id];
               return (
                 <div key={t.id} style={{ display:"flex", alignItems:"center", justifyContent:"space-between",
                   background:"rgba(255,255,255,0.02)", border:"1px solid #2d3748", borderRadius:10, padding:"10px 14px" }}>
-                  <span style={{ fontSize:14, color: hidden ? "#4b5563" : "#f1f5f9", fontWeight:600 }}>{t.label}{hidden && <span style={{ fontSize:10, color:"#6b7280", marginLeft:8 }}>hidden</span>}</span>
+                  <span style={{ fontSize:14, color: hidden ? "#4b5563" : "#f1f5f9", fontWeight:600 }}>{t.label}{hidden && <span style={{ fontSize:10, color:"#6b7280", marginLeft:8 }}>coming soon</span>}</span>
                   <button onClick={() => {
                     const nextTabs = { ...(settings.hiddenTabs||{}) };
                     if (hidden) delete nextTabs[t.id]; else nextTabs[t.id] = true;
@@ -1965,7 +2052,7 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
             })}
           </div>
           <div style={{ fontSize:11, color:"#6b7280", marginTop:12, fontStyle:"italic" }}>
-            💡 Tip: keep Insights hidden through the season, then switch it on at the end of year for the big reveal. My Stats and Log always stay visible.
+            💡 Tip: leave the PERV and Extras tabs off to show "Coming soon", then flip them on come December 12th for the launch. My Stats and Log always stay visible.
           </div>
         </div>
       )}
@@ -3894,91 +3981,74 @@ function NotesView() {
 //  PERV — Player Evolution Rewards Vote (voted awards, admin-filled for now)
 //  Voting runs via text this year; admin enters the winners here (thunade_perv).
 // ════════════════════════════════════════════════════════════════════════════
+// Shown in place of an area that hasn't gone live yet.
+function ComingSoon({ title }) {
+  return (
+    <div style={{ textAlign:"center", padding:"60px 20px" }}>
+      <div style={{ fontSize:44, marginBottom:14 }}>🗓️</div>
+      <div style={{ fontSize:20, fontWeight:800, color:"#f1f5f9", fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.05em", marginBottom:8 }}>{title || "Coming Soon"}</div>
+      <div style={{ fontSize:13, color:"#6b7280" }}>Launching December 12th</div>
+    </div>
+  );
+}
+
 function PervView() {
-  const [awards, setAwards] = React.useState([]);
+  const [perv, setPerv] = React.useState({});
   const [loaded, setLoaded] = React.useState(false);
-  const [unlocked, setUnlocked] = React.useState(false);
-  const [pwInput, setPwInput] = React.useState("");
-  const [pwError, setPwError] = React.useState(false);
-  const blank = { category:"", winner:"", blurb:"" };
-  const [form, setForm] = React.useState(blank);
-  const [editIdx, setEditIdx] = React.useState(null);
 
   React.useEffect(() => {
     let cancelled=false;
     const load = async () => {
-      try { const s = await Storage.get("thunade_perv"); if (!cancelled && s) setAwards(JSON.parse(s)); } catch(e) {}
+      try {
+        const s = await Storage.get("thunade_perv");
+        if (!cancelled && s) {
+          const parsed = JSON.parse(s);
+          if (Array.isArray(parsed)) {
+            const m={}; parsed.forEach(a=>{ if(a.category) m[a.category]={winner:a.winner||"",second:a.second||"",third:a.third||"",blurb:a.blurb||""}; });
+            setPerv(m);
+          } else { setPerv(parsed||{}); }
+        }
+      } catch(e) {}
       if (!cancelled) setLoaded(true);
     };
     load(); const iv=setInterval(load,20000); return ()=>{cancelled=true;clearInterval(iv);};
   }, []);
 
-  const persist = async (next) => { setAwards(next); await Storage.set("thunade_perv", JSON.stringify(next)); };
-  const checkPw = () => { if (pwInput===EXTRAS_PW) { setUnlocked(true); setPwError(false); } else { setPwError(true); setPwInput(""); } };
-  const save = async () => {
-    const category=form.category.trim(), winner=form.winner.trim();
-    if (!category || !winner) return;
-    const entry={ category, winner, blurb:form.blurb.trim() };
-    let next;
-    if (editIdx!==null) { next=awards.slice(); next[editIdx]=entry; } else { next=[...awards, entry]; }
-    await persist(next); setForm(blank); setEditIdx(null);
-  };
-  const edit = (i)=>{ const a=awards[i]; setForm({category:a.category,winner:a.winner,blurb:a.blurb||""}); setEditIdx(i); };
-  const del = async (i)=>{ if(!window.confirm(`Remove the "${awards[i].category}" award?`))return; const next=awards.filter((_,x)=>x!==i); await persist(next); if(editIdx===i){setForm(blank);setEditIdx(null);} };
+  // Render in the fixed category order; skip any without a winner.
+  const filled = PERV_CATEGORIES.map(cat => ({ category:cat, ...(perv[cat]||{}) })).filter(a => (a.winner||"").trim());
 
-  const fieldStyle = { background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"9px 12px", color:"#f9fafb", fontSize:13, outline:"none", width:"100%", boxSizing:"border-box" };
+  const card = (a, i) => {
+    const runners = [a.second, a.third].filter(x => x && x.trim());
+    return (
+      <div key={i} style={{ background:"linear-gradient(135deg,#1a1f2e,#111827)", border:"1px solid #f59e0b30",
+        borderRadius:14, padding:"14px 16px", display:"flex", alignItems:"flex-start", gap:14 }}>
+        <div style={{ fontSize:30, lineHeight:1 }}>🏅</div>
+        <div style={{ flex:1, minWidth:0 }}>
+          <div style={{ fontSize:10, color:"#6b7280", textTransform:"uppercase", letterSpacing:"0.08em", fontFamily:"monospace", marginBottom:2 }}>{a.category}</div>
+          <div style={{ fontSize:17, fontWeight:800, color:"#f59e0b", fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.03em", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>🥇 {a.winner}</div>
+          {a.blurb && <div style={{ fontSize:11, color:"#9ca3af", marginTop:1 }}>{a.blurb}</div>}
+          {runners.length > 0 && (
+            <div style={{ marginTop:7, borderTop:"1px solid #1f2937", paddingTop:6, display:"flex", flexDirection:"column", gap:3 }}>
+              {runners.map((r, idx) => (
+                <div key={idx} style={{ fontSize:11, color:"#9ca3af" }}>{idx===0?"🥈":"🥉"} {r}</div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div>
-      <ExtrasHeading sub="Player Evolution Rewards Vote — the season's honours">🏅 PERV Awards</ExtrasHeading>
-
-      {loaded && awards.length===0 && (
+      <ExtrasHeading sub="Player Evolution Rewards Vote — launched on December 12th">🏅 PERV Awards</ExtrasHeading>
+      {loaded && filled.length===0 ? (
         <div style={{ fontSize:13, color:"#6b7280", fontStyle:"italic", marginBottom:16 }}>
-          No awards yet{unlocked?" — add the first below." : ". Voting runs via text; winners appear here once announced."}
-        </div>
-      )}
-
-      <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:24 }}>
-        {awards.map((a,i)=>(
-          <div key={i} style={{ background:"linear-gradient(135deg,#1a1f2e,#111827)", border:"1px solid #f59e0b40", borderRadius:14, padding:"16px 18px" }}>
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:10 }}>
-              <div style={{ flex:1 }}>
-                <div style={{ fontSize:10, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"0.08em", fontFamily:"monospace", marginBottom:4 }}>🏅 {a.category}</div>
-                <div style={{ fontSize:20, fontWeight:800, color:"#f1f5f9", fontFamily:"'Bebas Neue',Impact,sans-serif", letterSpacing:"0.03em" }}>{a.winner}</div>
-                {a.blurb && <div style={{ fontSize:12, color:"#9ca3af", marginTop:5, lineHeight:1.5 }}>{a.blurb}</div>}
-              </div>
-              {unlocked && (
-                <div style={{ display:"flex", flexDirection:"column", gap:6, flexShrink:0 }}>
-                  <button onClick={()=>edit(i)} style={{ fontSize:11, padding:"4px 10px", borderRadius:6, border:"1px solid #374151", background:"transparent", color:"#9ca3af", cursor:"pointer" }}>Edit</button>
-                  <button onClick={()=>del(i)} style={{ fontSize:11, padding:"4px 10px", borderRadius:6, border:"1px solid rgba(239,68,68,0.4)", background:"transparent", color:"#ef4444", cursor:"pointer" }}>Delete</button>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {!unlocked ? (
-        <div style={{ background:"#0f1620", border:"1px dashed #374151", borderRadius:12, padding:"18px", textAlign:"center" }}>
-          <div style={{ fontSize:12, color:"#6b7280", marginBottom:10 }}>🔒 Admin only — enter password to manage awards</div>
-          <input type="password" placeholder="Password..." value={pwInput}
-            onChange={e=>{setPwInput(e.target.value);setPwError(false);}} onKeyDown={e=>e.key==="Enter"&&checkPw()}
-            style={{ ...fieldStyle, maxWidth:260, textAlign:"center", border:pwError?"1px solid #ef4444":"1px solid #374151", marginBottom:10 }} />
-          {pwError && <div style={{ fontSize:11, color:"#ef4444", marginBottom:8 }}>Incorrect password</div>}
-          <div><button onClick={checkPw} style={{ padding:"9px 24px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#ef4444,#cc2200)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>UNLOCK</button></div>
+          Winners appear here once announced.
         </div>
       ) : (
-        <div style={{ background:"#0f1620", border:"1px solid #1f2937", borderRadius:12, padding:"18px" }}>
-          <div style={{ fontSize:13, fontWeight:800, color:"#f59e0b", marginBottom:14 }}>{editIdx!==null?"✏️ Editing award":"➕ Add an award"}</div>
-          <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-            <input placeholder="Award category (e.g. Player of the Season)" value={form.category} onChange={e=>setForm({...form,category:e.target.value})} style={fieldStyle} />
-            <input placeholder="Winner's name" value={form.winner} onChange={e=>setForm({...form,winner:e.target.value})} style={fieldStyle} />
-            <textarea placeholder="Blurb / citation (optional)" value={form.blurb} onChange={e=>setForm({...form,blurb:e.target.value})} rows={2} style={{ ...fieldStyle, resize:"vertical", fontFamily:"inherit" }} />
-            <div style={{ display:"flex", gap:10 }}>
-              <button onClick={save} style={{ flex:1, padding:"10px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#f59e0b,#d97706)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>{editIdx!==null?"Save changes":"Add award"}</button>
-              {editIdx!==null && <button onClick={()=>{setForm(blank);setEditIdx(null);}} style={{ padding:"10px 16px", borderRadius:8, border:"1px solid #374151", background:"transparent", color:"#9ca3af", fontSize:13, cursor:"pointer" }}>Cancel</button>}
-            </div>
-          </div>
+        <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
+          {filled.map((a,i)=>card(a,i))}
         </div>
       )}
     </div>
@@ -4215,7 +4285,7 @@ export default function App() {
   // ── App-wide display settings (admin-controlled) ──────────────────────────
   const DEFAULT_SETTINGS = {
     hideRatings: false,
-    hiddenTabs: { insights: true }, // insights off by default (year-end reveal)
+    hiddenTabs: { perv: true, began: true, affil: true, rolodex: true, notes: true }, // Coming soon until Dec 12th launch
   };
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   useEffect(() => {
@@ -4341,7 +4411,6 @@ export default function App() {
         </div>
         <div style={{ display:"flex", borderBottom:"1px solid #1f2937", overflowX:"auto", overflowY:"hidden", scrollbarWidth:"none", msOverflowStyle:"none", WebkitOverflowScrolling:"touch" }}>
           {["player","team","form","h2h","insights","rankings","perv","compare","pick","registry", ...(secretUnlocked ? ["extras"] : [])]
-            .filter(tab => tab === "registry" || tab === "extras" || !settings.hiddenTabs?.[tab])
             .map(tab => (
             <button key={tab} onClick={() => setMode(tab)} style={{
               padding:"9px 14px", border:"none", background:"transparent",
@@ -4378,14 +4447,14 @@ export default function App() {
             {player && <PlayerCard player={player} maxGoals={maxGoals} maxWins={maxWins} maxGames={maxGames} />}
           </>
         )}
-        {mode === "team" && <TeamPanel teamGames={TEAM_GAMES} players={PLAYERS} profiles={playerProfiles} allGames={allGames} />}
-        {mode === "form" && <FormView savedGames={savedGames} players={PLAYERS} />}
-        {mode === "h2h" && <H2HView savedGames={savedGames} roster={fullRoster} />}
-        {mode === "pick" && <TeamPickerView players={PLAYERS} profiles={playerProfiles} allGames={allGames} roster={fullRoster} />}
-        {mode === "insights" && <InsightsView players={PLAYERS} allGames={allGames} profiles={playerProfiles} />}
-        {mode === "rankings" && <RankingsView players={PLAYERS} />}
-        {mode === "perv" && <PervView />}
-        {mode === "compare" && <CompareView selected={compareList} onToggle={toggleCompare} players={PLAYERS} />}
+        {mode === "team" && (settings.hiddenTabs?.team ? <ComingSoon title="Team" /> : <TeamPanel teamGames={TEAM_GAMES} players={PLAYERS} profiles={playerProfiles} allGames={allGames} />)}
+        {mode === "form" && (settings.hiddenTabs?.form ? <ComingSoon title="Form" /> : <FormView savedGames={savedGames} players={PLAYERS} />)}
+        {mode === "h2h" && (settings.hiddenTabs?.h2h ? <ComingSoon title="H2H" /> : <H2HView savedGames={savedGames} roster={fullRoster} />)}
+        {mode === "pick" && (settings.hiddenTabs?.pick ? <ComingSoon title="Pick" /> : <TeamPickerView players={PLAYERS} profiles={playerProfiles} allGames={allGames} roster={fullRoster} />)}
+        {mode === "insights" && (settings.hiddenTabs?.insights ? <ComingSoon title="Insights" /> : <InsightsView players={PLAYERS} allGames={allGames} profiles={playerProfiles} />)}
+        {mode === "rankings" && (settings.hiddenTabs?.rankings ? <ComingSoon title="Rankings" /> : <RankingsView players={PLAYERS} />)}
+        {mode === "perv" && (settings.hiddenTabs?.perv ? <ComingSoon title="PERV Awards" /> : <PervView />)}
+        {mode === "compare" && (settings.hiddenTabs?.compare ? <ComingSoon title="Compare" /> : <CompareView selected={compareList} onToggle={toggleCompare} players={PLAYERS} />)}
         {mode === "registry" && <RegistryView onGameSaved={handleGameSaved} savedGames={savedGames} setSavedGames={setSavedGames} settings={settings} updateSettings={updateSettings} />}
         {mode === "extras" && secretUnlocked && (
           <div>
@@ -4401,13 +4470,14 @@ export default function App() {
                 }}>{label}</button>
               ))}
             </div>
-            {extrasMode === "began"   && <HowItBeganView />}
-            {extrasMode === "affil"   && <AffiliationsView />}
-            {extrasMode === "rolodex" && <RolodexView />}
-            {extrasMode === "notes"   && <NotesView />}
+            {extrasMode === "began"   && (settings.hiddenTabs?.began   ? <ComingSoon title="How It Began" /> : <HowItBeganView />)}
+            {extrasMode === "affil"   && (settings.hiddenTabs?.affil   ? <ComingSoon title="Affiliations" /> : <AffiliationsView />)}
+            {extrasMode === "rolodex" && (settings.hiddenTabs?.rolodex ? <ComingSoon title="Rolodex" /> : <RolodexView />)}
+            {extrasMode === "notes"   && (settings.hiddenTabs?.notes   ? <ComingSoon title="Notes" /> : <NotesView />)}
           </div>
         )}
       </div>
     </div>
   );
 }
+
