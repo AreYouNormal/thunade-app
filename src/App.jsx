@@ -19,10 +19,10 @@ const SEEDED_GAMES = [
   {date:"2026-04-02",winningTeam:"Red",redTeam:["Alex", "Conor", "Crosby", "Elliot C", "Jon R", "Roy", "Shaun", "Spud", "Tommo"],whiteTeam:["Ade", "Brian", "Gordon", "Harry", "Jack", "Joe", "Paul Mc", "Pring", "Rob"],scorers:{"Roy": 1},gf:0,ga:0},
   {date:"2026-04-09",winningTeam:"Red",redTeam:["Ben R", "Callum", "Crosby", "Elliot C", "Jack L", "Mark", "Pring", "Sam P", "Sam T", "Spud", "Tommo"],whiteTeam:["Ade", "Alex", "Ben", "Brian", "Gordon", "Hase", "Joe", "Jon R", "Roy", "Shaun", "Zak"],scorers:{"Pring": 1, "Sam P": 1},ownGoals:{},gf:2,ga:0},
   {date:"2026-04-16",winningTeam:"White",redTeam:["Alex", "Brian", "Elliot C", "Green", "Jon R", "Mark", "Roy", "Sam P", "Shaun", "Spud"],whiteTeam:["Ade", "Callum", "Conor", "Gordon", "Harry", "Hase", "Paul Mc", "Pring", "Sam T", "Tommo"],scorers:{"Ade": 2, "Callum": 2, "Conor": 2, "Green": 2, "Roy": 3, "Sam P": 1, "Shaun": 1},gf:0,ga:0},
-  {date:"2026-04-23",winningTeam:"Red",redTeam:["Brian", "Elliot C", "Gordon", "Green", "Harry", "Hase", "Pring", "Roy", "Shaun"],whiteTeam:["Ade", "Alex", "Callum", "Conor", "Mark", "Paul Mc", "Rob", "Sam T", "Spud"],scorers:{"Ade": 1, "Alex": 1, "Brian": 2, "Elliot C": 3, "Gordon": 1, "Harrison": 2, "Hase": 1, "Pring": 1, "Rob": 2, "Spud": 1},gf:0,ga:0},
+  {date:"2026-04-23",winningTeam:"Red",redTeam:["Brian", "Elliot C", "Gordon", "Green", "Harry", "Hase", "Pring", "Roy", "Shaun"],whiteTeam:["Ade", "Alex", "Callum", "Conor", "Mark", "Paul Mc", "Rob", "Sam T", "Spud"],scorers:{"Ade": 1, "Alex": 1, "Brian": 2, "Elliot C": 3, "Gordon": 1, "Harry": 2, "Hase": 1, "Pring": 1, "Rob": 2, "Spud": 1},gf:0,ga:0},
   {date:"2026-04-30",winningTeam:"Draw",redTeam:["Elliot C", "Harry", "Shaun", "Brian", "Pring", "Rob", "Ade", "Conor", "Hase", "Tommo"],whiteTeam:["Joe", "Alex", "Tony", "Callum", "Jon R", "Mark", "Green", "Spud", "Paul Mc", "Sam T"],scorers:{"Elliot C": 1, "Callum": 1},ownGoals:{},gf:1,ga:1},
   {date:"2026-05-07",winningTeam:"White",redTeam:["Ben", "Green", "Hase", "Mark", "Miles", "Roy", "Shaun", "Tommo", "Tony"],whiteTeam:["Brian", "Callum", "Conor", "Crosby", "Elliot C", "Jon R", "Pring", "Rob", "Sam T", "Spud"],scorers:{"Ben": 1, "Brian": 1, "Callum": 2, "Conor": 1, "Elliot C": 3, "Jon R": 3, "Roy": 1},gf:0,ga:0},
-  {date:"2026-05-14",winningTeam:"White",redTeam:["Ade", "Conor", "Green", "Hase", "Joe", "Liam", "Mark", "Sam T", "Spud", "Tommo"],whiteTeam:["Alex", "Brian", "Elliot C", "Harry", "Jon R", "Miles", "Paul Mc", "Rob", "Shaun", "Tony"],scorers:{"Ade": 1, "Brian": 1, "Harrison": 1, "Liam": 1, "Miles": 1, "Tony": 1},gf:0,ga:0},
+  {date:"2026-05-14",winningTeam:"White",redTeam:["Ade", "Conor", "Green", "Hase", "Joe", "Liam", "Mark", "Sam T", "Spud", "Tommo"],whiteTeam:["Alex", "Brian", "Elliot C", "Harry", "Jon R", "Miles", "Paul Mc", "Rob", "Shaun", "Tony"],scorers:{"Ade": 1, "Brian": 1, "Harry": 1, "Liam": 1, "Miles": 1, "Tony": 1},gf:0,ga:0},
   {date:"2026-05-21",winningTeam:"White",redTeam:["Ade", "Alex", "Andy", "Brian", "Joe", "Jon R", "Miles", "Shaun"],whiteTeam:["Callum", "Conor", "Crosby", "Elliot C", "Hase", "Mark", "Rob", "Sam T"],scorers:{"Ade": 1, "Alex": 1, "Andy": 1, "Callum": 3, "Crosby": 2, "Elliot C": 3, "Mark": 1, "Sam T": 1},gf:0,ga:0},
   {date:"2026-05-28",winningTeam:"White",redTeam:["Callum", "Ade", "Alex", "Conor", "Mark", "Rob", "Pring", "Brian", "Green", "Sam T"],whiteTeam:["Elliot C", "Miles", "Joe", "Roy", "Kofi", "Paul Mc", "Shaun", "Andy", "Crosby", "Brian Mc"],scorers:{"Alex": 1, "Brian Mc": 1, "Elliot C": 1, "Joe": 1, "Kofi": 1},ownGoals:{},gf:4,ga:1},
   {date:"2026-06-04",winningTeam:"Red",redTeam:["Alex", "Brian", "Conor", "Elliot C", "Liam", "Mark", "Paul Mc", "Rob", "Shaun", "Spud", "Tommo"],whiteTeam:["Ade", "Callum", "Crosby", "Green", "Harry", "Hase", "Joe", "Jon R", "Pring", "Roy", "Sam T"],scorers:{"Elliot C": 1},gf:0,ga:0},
@@ -35,6 +35,20 @@ const SEEDED_GAMES = [
   {date:"2026-07-30",winningTeam:"Red",redTeam:["Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Mark", "Rob", "Spud", "Ste"],whiteTeam:["Alex", "Andy", "Brian Mc", "Callum", "Crosby", "Kieran", "Miles", "Nick", "Shaun", "Tommo"],scorers:{"Brian Mc": 1, "Conor": 2},ownGoals:{},gf:2,ga:1},
   {date:"2026-08-06",winningTeam:"White",redTeam:["Brian", "Elliot C", "Jack R", "Kofi", "Mark", "Nick", "Pring", "Rob"],whiteTeam:["Alex", "Callum", "Conor", "Green", "Harry", "Jack L", "Jon R", "Shaun"],scorers:{"Callum": 2, "Conor": 1, "Elliot C": 1, "Green": 1, "Harry": 3, "Jack L": 1, "Kofi": 1, "Mark": 1},ownGoals:{},gf:8,ga:3},
   {date:"2026-08-27",winningTeam:"Red",redTeam:["Brian", "Green", "Harry", "Jack L", "Joe", "Jon R", "Liam", "Sam T", "Will"],whiteTeam:["Elliot C", "John S", "Kofi", "Miles", "Pring", "Rob", "Shaun", "Smith", "Tony"],scorers:{"Elliot C": 2, "Harry": 2, "Jack L": 1, "Liam": 1},ownGoals:{},gf:4,ga:2},
+  {date:"2026-07-23",winningTeam:"Red",redTeam:["Andy", "Brian", "Callum", "Crosby", "Green", "Harry", "Jack L", "Joe", "Miles", "Shaun"],whiteTeam:["Brian Mc", "Elliot C", "Hase", "Jon R", "Kofi", "Liam", "Pring", "Sam T", "Spud", "Tony"],scorers:{"Jack L": 1, "Tony": 1},ownGoals:{"Hase": 1},gf:2,ga:1},
+  {date:"2026-08-13",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Conor": 1, "Liam": 1},attendees:["Andy", "Brian", "Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Jack R", "John S", "Jon R", "Kofi", "Liam", "Miles", "Pring", "Shaun"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-09-03",winningTeam:"White",redTeam:["Crosby", "Elliot C", "Harry", "Hase", "John S", "Liam", "Miles", "Pring", "Spud", "Tony"],whiteTeam:["Ade", "Alex", "Conor", "Jon R", "Kofi", "Mark", "Rob", "Sam T", "Shaun", "Will"],scorers:{"Ade": 1, "Harry": 1, "Kofi": 1},ownGoals:{},gf:2,ga:1},
+  {date:"2026-09-10",winningTeam:"Red",redTeam:["Ade", "Callum", "Conor", "Elliot C", "Green", "Hase", "Jack L", "Miles", "Rob", "Sam T", "Shaun"],whiteTeam:["Alex", "Brian", "Harry", "Joe", "Jon R", "Kofi", "Liam", "Mark", "Spud", "Tommo", "Zak"],scorers:{"Ade": 2, "Conor": 1, "Elliot C": 1, "Jack L": 1, "Miles": 2, "Sam T": 1},ownGoals:{},gf:8,ga:0},
+  {date:"2026-09-17",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Andrew": 1, "Callum": 1, "Green": 1, "Kofi": 1},attendees:["Ade", "Alex", "Andrew", "Andy", "Ben", "Callum", "Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Joe", "Kofi", "Mark", "Miles", "Rob", "Sam T", "Shaun", "Smith", "Spud", "Ste"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-09-24",winningTeam:"White",redTeam:["Alex", "Andrew", "Gordon", "Jack L", "Joe", "Jon R", "Liam", "Mark", "Miles", "Pring", "Spud"],whiteTeam:["Ade", "Brian", "Callum", "Green", "Harry", "Hase", "Kofi", "Rob", "Sam T", "Zak"],scorers:{"Callum": 3, "Gordon": 1, "Harry": 2, "Jack L": 2, "Liam": 1, "Zak": 1},ownGoals:{},gf:4,ga:6},
+  {date:"2026-10-01",winningTeam:"Red",redTeam:["Alex", "Brian", "Callum", "Gordon", "Harri", "Jack R", "Joe", "Jon R", "Kofi", "Liam", "Sam T"],whiteTeam:["Ade", "Ben", "Brian Mc", "Harry", "Hase", "Jack L", "John S", "Mark", "Miles", "Rob", "Tony"],scorers:{"Brian": 1, "Callum": 1, "Harry": 1, "Joe": 1},ownGoals:{},gf:3,ga:1},
+  {date:"2026-10-08",winningTeam:"Red",redTeam:["Ade", "Alex", "Andrew", "Brian Mc", "Gordon", "Hase", "Joe", "Liam", "Mark", "Pring", "Sam T"],whiteTeam:["Andy", "Brian", "Conor", "Green", "Harri", "Harry", "Jack L", "Jon R", "Kofi", "Miles", "Rob"],scorers:{"Ade": 2, "Brian Mc": 1, "Conor": 1, "Jack L": 1, "Joe": 1, "Mark": 1},ownGoals:{"Alex": 1},gf:5,ga:3},
+  {date:"2026-10-15",winningTeam:"Red",redTeam:["Andrew", "Brian", "Brian Mc", "Conor", "Green", "Harry", "Hase", "Jack L", "Paul Mc", "Rob", "Tony"],whiteTeam:["Ade", "Alex", "Andy", "Ben", "Jack R", "Joe", "Kofi", "Liam", "Miles", "Sam T", "Spud"],scorers:{"Andrew": 1, "Harry": 3, "Jack L": 1, "Liam": 1},ownGoals:{},gf:5,ga:1},
+  {date:"2026-10-22",winningTeam:"White",redTeam:["Ade", "Andy", "Callum", "Green", "Hase", "Joe", "Liam", "Mark", "Paul Mc", "Rob", "Smith", "Tony"],whiteTeam:["Alex", "Andrew", "Conor", "Harry", "Jon R", "Kofi", "Miles", "Sam T", "Spud", "Will C"],scorers:{"Ade": 1, "Andrew": 2, "Harry": 3, "Liam": 2, "Will C": 4},ownGoals:{"Andy": 1},gf:3,ga:10},
+  {date:"2026-10-29",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Andrew": 1, "Harry": 2, "Liam": 1},attendees:["Alex", "Andrew", "Brian Mc", "Gordon", "Green", "Harry", "Joe", "Jon R", "Kofi", "Liam", "Mark", "Paul Mc", "Pring", "Rob", "Sam T", "Smith"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-11-05",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Callum": 2, "Conor": 1, "Joe": 1, "Liam": 3, "Rob": 1},attendees:["Alex", "Andrew", "Brian", "Callum", "Conor", "Crosby", "Green", "Harry", "Hase", "Joe", "Jon R", "Kofi", "Liam", "Miles", "Paul Mc", "Rob", "Sam T", "Shaun", "Smith", "Spud"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-11-12",winningTeam:"Red",redTeam:["Crosby", "Green", "Harri", "Harry", "Jack L", "Liam", "Pring", "Sam T", "Shaun", "Spud"],whiteTeam:["Andrew", "Brian", "Callum", "Gordon", "Hase", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Rob", "Smith"],scorers:{"Green": 1, "Harry": 3, "Joe": 1, "Liam": 4},ownGoals:{},gf:8,ga:1},
+  {date:"2026-11-19",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Jack L": 1, "Miles": 1, "Sam T": 1},attendees:["Andrew", "Ben", "Brian", "Brian Mc", "Conor", "Crosby", "Gordon", "Green", "Harri", "Harry", "Hase", "Jack L", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Pring", "Rob", "Sam T", "Smith", "Spud"],ownGoals:{"Hase": 1},gf:0,ga:0},
 ];
 
 
@@ -47,18 +61,29 @@ function computeStats(allGames) {
   const streak   = (seq, fn) => { let c=0; for(let i=seq.length-1;i>=0;i--){ if(seq[i]===null)continue; if(fn(seq[i]))c++; else break; } return c; };
   const maxStreak= (seq, fn) => { let mx=0,c=0; for(const r of seq){ if(r===null)continue; if(fn(r)){c++;mx=Math.max(mx,c);}else c=0; } return mx; };
 
-  // Get sorted played dates — exclude incomplete games (a team with no players)
+  // Effective roster for a game: the two teams if split, otherwise the
+  // attendees list (used for split-less draws imported from the spreadsheet,
+  // where the team sides weren't recorded but attendance + goals were).
+  const rosterOf = (g) => {
+    const split = [...(g.redTeam||[]), ...(g.whiteTeam||[])];
+    if (split.length > 0) return split;
+    return [...(g.attendees||[])];
+  };
+  const hasSplit = (g) => (g.redTeam||[]).length > 0 && (g.whiteTeam||[]).length > 0;
+
+  // Get sorted played dates — a game counts if it has a team split OR (for
+  // split-less draws) a recorded attendees list.
   const played = [...allGames]
-    .filter(g => g.redTeam && g.whiteTeam && g.redTeam.length > 0 && g.whiteTeam.length > 0)
+    .filter(g => hasSplit(g) || (g.attendees && g.attendees.length > 0))
     .sort((a,b) => new Date(a.date)-new Date(b.date));
 
   // Collect all player names across all games
   const nameSet = new Set();
-  played.forEach(g => { [...g.redTeam,...g.whiteTeam].forEach(n=>nameSet.add(n)); });
+  played.forEach(g => { rosterOf(g).forEach(n=>nameSet.add(n)); });
 
   const players = [...nameSet].sort().map(name => {
     const results = played.map(g => {
-      const all = [...g.redTeam,...g.whiteTeam];
+      const all = rosterOf(g);
       if (!all.includes(name)) return null;
       if (g.winningTeam === "Draw") return 0.5; // draw
       const onRed = g.redTeam.includes(name);
@@ -77,6 +102,7 @@ function computeStats(allGames) {
     // Personal GF/GA: sum of team goals scored/conceded in games the player appeared
     let teamGF = 0, teamGA = 0;
     played.forEach(g => {
+      if (!hasSplit(g)) return; // no team sides recorded → can't attribute GF/GA
       const inGame = [...g.redTeam,...g.whiteTeam].includes(name);
       if (!inGame) return;
       const onRed    = g.redTeam.includes(name);
@@ -93,7 +119,7 @@ function computeStats(allGames) {
 
     // Scoring sequence — only count games with a regular goal (not OG)
     const scoredSeq = played
-      .filter(g => [...g.redTeam,...g.whiteTeam].includes(name))
+      .filter(g => rosterOf(g).includes(name))
       .map(g => (g.scorers?.[name]||0) > 0 ? 1 : 0);
 
     return {
@@ -120,8 +146,8 @@ function computeStats(allGames) {
     };
   });
 
-  // Team games for TeamPanel
-  const teamGames = played.map(g => {
+  // Team games for TeamPanel — only games with recorded Red/White sides.
+  const teamGames = played.filter(hasSplit).map(g => {
     const d = new Date(g.date);
     const dateStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
     // Goals: for a winner game gf is winner's goals; for a draw both equal.
@@ -154,6 +180,7 @@ function computeStats(allGames) {
 
   const strongerCount = {}, weakerCount = {};
   played.forEach(g => {
+    if (!hasSplit(g)) return; // no sides → no stronger/weaker to assign
     const rAvg = teamAvg(g.redTeam);
     const wAvg = teamAvg(g.whiteTeam);
     if (rAvg === wAvg) return; // evenly matched, skip
@@ -272,7 +299,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-10-13-2";
+const APP_VERSION = "2026-12-02-1";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -3270,13 +3297,44 @@ function PlaceholderBlock({ title, note }) {
   );
 }
 
+// A filled-in lore block — same styling as the placeholder, real prose.
+function LoreBlock({ title, children }) {
+  return (
+    <div style={{ background:"#111827", border:"1px solid #1f2937", borderRadius:12, padding:"16px 18px", marginBottom:14 }}>
+      <div style={{ fontSize:13, fontWeight:800, color:"#f59e0b", letterSpacing:"0.04em", marginBottom:10, textTransform:"uppercase" }}>{title}</div>
+      <div style={{ fontSize:13.5, color:"#cbd5e1", lineHeight:1.7 }}>{children}</div>
+    </div>
+  );
+}
+
 // ── How It Began ─────────────────────────────────────────────────────────────
 function HowItBeganView() {
   return (
     <div>
       <ExtrasHeading sub="The story of ThuNFC — Thursday Night Football">📖 How It Began</ExtrasHeading>
-      <PlaceholderBlock title="⚽ The First Match" note="Coming soon — the story of where it all started." />
-      <PlaceholderBlock title="🔴⚪ Why Red v White" note="Coming soon — how we settled on the colours." />
+      <LoreBlock title="📺 Summer of 1993">
+        It was the summer of 1993. Teletext had replaced ORACLE as the go-to football "live stream". The Premier League had launched its inaugural season, and footballers Harry Kane, Harry Maguire, Ross Barkley and Romelu Lukaku were all born.
+      </LoreBlock>
+      <LoreBlock title="🍺 Thursday Nights">
+        <p style={{ margin:"0 0 10px" }}>This all had naff all to do with Thursday night football. Darren Richmond (21) was frequenting a local hostelry — a common practice back in those days, pubs were busy — and struck up a conversation with John Roberts (48), one of Darren's father's friends.</p>
+        <p style={{ margin:"0 0 10px" }}>John was in deep discussion about how good he still was at five-a-side. His team, Dad's Army, was tearing it up in the local Civil Service Leagues with a couple of ex-Tranmere and Everton reserves in the squad.</p>
+        <p style={{ margin:0 }}>Darren scoffed that a group of over-50s could hold any water against a bunch of 20-year-olds. The argument continued for several more pints until the obvious challenge was laid down: could a team of Government Professionals be taken down by a group of likely lads from down the pub, despite the yawning age gap?</p>
+      </LoreBlock>
+      <LoreBlock title="⚽ The First Match">
+        <p style={{ margin:"0 0 10px" }}>I (Ade) had played a few games at Formby Astro and was invited — ordered — to set up a match for an hour one evening. The pub conversation was regaled to me, and I too thought it would be all too easy for the youth.</p>
+        <p style={{ margin:"0 0 10px" }}>Darren rang around the pub crew. This involved typing a six-digit number into a hard-wired telephone and speaking to people's mums, asking if their son could come out to play.</p>
+        <p style={{ margin:"0 0 10px" }}>A pitch was booked. Teams assembled. Rivalry begun.</p>
+        <p style={{ margin:"0 0 10px" }}>The first Dad's Army was a selection of available forty-somethings, plus a couple of sons to make the numbers up, against a (very) select 8 of regulars from the Grapes — including the initial organiser, yours truly, Ade!</p>
+        <p style={{ margin:"0 0 10px" }}>The game was fairly even and well contested, finishing in a somewhat rare — compared to current stats — draw: 3-3!</p>
+        <p style={{ margin:0 }}>So, to decide the winner, a replay was ordered. And, well… it's never stopped being replayed.</p>
+      </LoreBlock>
+      <LoreBlock title="🔴⚪ Why Red v White">
+        <p style={{ margin:"0 0 10px" }}>As mentioned above, the roll call used to involve ringing around to see who was available. Often on a Wednesday night, Darren and I would ring his friends and then mine to make up 8. As the game became regular, it was an understood agreement to just turn up. If the numbers were a little high, the additional players would get split between the teams — but then work commitments or holidays would skew the sides.</p>
+        <p style={{ margin:"0 0 10px" }}>Dad's Army wore white, so players knew that turning up in white meant they'd be playing with the older guys. And most of the Grapes team were Liverpool fans, so they wore red.</p>
+        <p style={{ margin:"0 0 10px" }}>Then there were the outliers. Obviously, the blue contingent — refused to wear red, but didn't want to play with the whites. They wore blue, which messed up the teams. After many weeks of trying to get the blues to grow up, and asking players (via non-speed dial) to wear white for a few weeks, it all became very tiresome.</p>
+        <p style={{ margin:"0 0 10px" }}>Dad's Army started picking up injuries, and the ever-increasing number of youths meant they didn't enjoy the game as much. The game developed into the first…</p>
+        <p style={{ margin:0, color:"#6b7280", fontStyle:"italic" }}>(to be continued)</p>
+      </LoreBlock>
       <PlaceholderBlock title="⏳ Old Times" note="Coming soon — the early years and the legends of old." />
       <PlaceholderBlock title="😷 Covid" note="Coming soon — how the game survived lockdown." />
     </div>
@@ -3295,8 +3353,16 @@ function AffiliationsView() {
 }
 
 // ── Rolodex (admin-editable, Supabase-backed) ───────────────────────────────
-function badgeFor(years) {
-  const y = Number(years) || 0;
+// Years active, derived from the year a player started.
+function yearsActiveFrom(startYear) {
+  const sy = Number(startYear);
+  if (!sy) return null;
+  return new Date().getFullYear() - sy;
+}
+
+function badgeFor(startYear) {
+  const y = yearsActiveFrom(startYear);
+  if (y == null) return null;
   if (y >= 20) return { label:"🌟 Golden Wonder", color:"#fbbf24" };
   if (y >= 10) return { label:"🏆 Hall of Fame", color:"#f59e0b" };
   return null;
@@ -3309,7 +3375,7 @@ function RolodexView() {
   const [entries, setEntries] = React.useState([]);
   const [loaded, setLoaded] = React.useState(false);
   // edit form state
-  const blank = { name:"", years:"", email:"", job:"", fact:"" };
+  const blank = { name:"", startYear:"", email:"", job:"", fact:"" };
   const [form, setForm] = React.useState(blank);
   const [editIdx, setEditIdx] = React.useState(null);
 
@@ -3338,7 +3404,7 @@ function RolodexView() {
     if (!name) return;
     const entry = {
       name,
-      years: form.years === "" ? "" : Number(form.years),
+      startYear: form.startYear === "" ? "" : Number(form.startYear),
       email: form.email.trim(),
       job: form.job.trim(),
       fact: form.fact.trim(),
@@ -3353,7 +3419,7 @@ function RolodexView() {
 
   const editEntry = (i) => {
     const e = entries[i];
-    setForm({ name:e.name, years:e.years===""?"":String(e.years), email:e.email||"", job:e.job||"", fact:e.fact||"" });
+    setForm({ name:e.name, startYear:(e.startYear===""||e.startYear==null)?"":String(e.startYear), email:e.email||"", job:e.job||"", fact:e.fact||"" });
     setEditIdx(i);
   };
 
@@ -3379,15 +3445,16 @@ function RolodexView() {
       )}
       <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:24 }}>
         {entries.map((e, i) => {
-          const badge = badgeFor(e.years);
+          const badge = badgeFor(e.startYear);
+          const ya = yearsActiveFrom(e.startYear);
           return (
             <div key={i} style={{ background:"#111827", border:"1px solid #1f2937", borderRadius:12, padding:"14px 16px" }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:10 }}>
                 <div style={{ flex:1 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
                     <span style={{ fontSize:15, fontWeight:800, color:"#f1f5f9" }}>{e.name}</span>
-                    {e.years !== "" && e.years != null && (
-                      <span style={{ fontSize:11, color:"#9ca3af" }}>{e.years} yr{Number(e.years)===1?"":"s"}</span>
+                    {e.startYear !== "" && e.startYear != null && (
+                      <span style={{ fontSize:11, color:"#9ca3af" }}>Since {e.startYear}{ya != null ? ` · ${ya} yr${ya===1?"":"s"}` : ""}</span>
                     )}
                     {badge && (
                       <span style={{ fontSize:11, fontWeight:700, color:badge.color, background:`${badge.color}1a`,
@@ -3434,11 +3501,11 @@ function RolodexView() {
           </div>
           <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
             <input placeholder="Name" value={form.name} onChange={e => setForm({...form, name:e.target.value})} style={fieldStyle} />
-            <input type="number" placeholder="Years active (e.g. 12)" value={form.years} onChange={e => setForm({...form, years:e.target.value})} style={fieldStyle} />
+            <input type="number" placeholder="Year started (e.g. 2005)" value={form.startYear} onChange={e => setForm({...form, startYear:e.target.value})} style={fieldStyle} />
             <input type="email" placeholder="Email (optional)" value={form.email} onChange={e => setForm({...form, email:e.target.value})} style={fieldStyle} />
             <input placeholder="Job / role (optional)" value={form.job} onChange={e => setForm({...form, job:e.target.value})} style={fieldStyle} />
             <input placeholder="Did you know… (nickname / fun stat)" value={form.fact} onChange={e => setForm({...form, fact:e.target.value})} style={fieldStyle} />
-            <div style={{ fontSize:11, color:"#6b7280" }}>Badges auto-apply: 10+ yrs → 🏆 Hall of Fame · 20+ yrs → 🌟 Golden Wonder</div>
+            <div style={{ fontSize:11, color:"#6b7280" }}>Enter the year they first played. Badges auto-apply: 10+ yrs → 🏆 Hall of Fame · 20+ yrs → 🌟 Golden Wonder</div>
             <div style={{ display:"flex", gap:10 }}>
               <button onClick={saveEntry} style={{ flex:1, padding:"10px", borderRadius:8, border:"none", background:"linear-gradient(135deg,#10b981,#059669)", color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>
                 {editIdx !== null ? "Save changes" : "Add to Rolodex"}
