@@ -36,7 +36,7 @@ const SEEDED_GAMES = [
   {date:"2026-08-06",winningTeam:"White",redTeam:["Brian", "Elliot C", "Jack R", "Kofi", "Mark", "Nick", "Pring", "Rob"],whiteTeam:["Alex", "Callum", "Conor", "Green", "Harry", "Jack L", "Jon R", "Shaun"],scorers:{"Callum": 2, "Conor": 1, "Elliot C": 1, "Green": 1, "Harry": 3, "Jack L": 1, "Kofi": 1, "Mark": 1},ownGoals:{},gf:8,ga:3},
   {date:"2026-08-27",winningTeam:"Red",redTeam:["Brian", "Green", "Harry", "Jack L", "Joe", "Jon R", "Liam", "Sam T", "Will"],whiteTeam:["Elliot C", "John S", "Kofi", "Miles", "Pring", "Rob", "Shaun", "Smith", "Tony"],scorers:{"Elliot C": 2, "Harry": 2, "Jack L": 1, "Liam": 1},ownGoals:{},gf:4,ga:2},
   {date:"2026-07-23",winningTeam:"Red",redTeam:["Andy", "Brian", "Callum", "Crosby", "Green", "Harry", "Jack L", "Joe", "Miles", "Shaun"],whiteTeam:["Brian Mc", "Elliot C", "Hase", "Jon R", "Kofi", "Liam", "Pring", "Sam T", "Spud", "Tony"],scorers:{"Jack L": 1, "Tony": 1},ownGoals:{"Hase": 1},gf:2,ga:1},
-  {date:"2026-08-13",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Conor": 1, "Liam": 1},attendees:["Andy", "Brian", "Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Jack R", "John S", "Jon R", "Kofi", "Liam", "Miles", "Pring", "Shaun"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-08-13",winningTeam:"Draw",redTeam:["Elliot C", "Kofi", "Shaun", "Jack R", "Brian", "Green", "Conor"],whiteTeam:["Harry", "Miles", "Jon R", "Hase", "Liam", "Andy", "Pring"],scorers:{"Conor": 1, "Liam": 1},ownGoals:{},gf:1,ga:1},
   {date:"2026-09-03",winningTeam:"White",redTeam:["Elliot C", "Harry", "Liam", "Miles", "Hase", "Tony", "John S", "Spud", "Pring", "Crosby"],whiteTeam:["Ade", "Alex", "Sam T", "Will", "Kofi", "Jon R", "Conor", "Rob", "Shaun", "Mark"],scorers:{"Ade": 1, "Kofi": 1, "Harry": 1},ownGoals:{},gf:2,ga:1},
   {date:"2026-09-10",winningTeam:"Red",redTeam:["Conor", "Elliot C", "Hase", "Sam T", "Ade", "Callum", "Rob", "Andy", "Miles", "Jack L", "Green", "Shaun"],whiteTeam:["Alex", "Brian", "Harry", "John S", "Joe", "Zak", "Spud", "Liam", "Kofi", "Jon R", "Mark", "Tommo"],scorers:{"Ade": 2, "Conor": 1, "Elliot C": 1, "Sam T": 1, "Jack L": 1, "Miles": 2, "Harry": 1, "Mark": 1},ownGoals:{},gf:8,ga:2},
   {date:"2026-09-17",winningTeam:"Draw",redTeam:["Conor", "Joe", "Jack L", "Sam T", "Green", "Miles", "Ben", "Mark", "Spud", "Ste", "Callum"],whiteTeam:["Ade", "Kofi", "Harry", "Hase", "Elliot C", "Rob", "Alex", "Andrew", "Smith", "Andy", "Liam"],scorers:{"Callum": 1, "Green": 1, "Smith": 1, "Kofi": 1},ownGoals:{},gf:2,ga:2},
@@ -327,7 +327,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-20";
+const APP_VERSION = "2026-12-02-22";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -3653,8 +3653,13 @@ function HowItBeganView() {
         <p style={{ margin:"0 0 10px" }}>Following FIFA (yes, them) there was a ruling to have light versus dark to prevent clashes. The decision was made: Red v White.</p>
         <p style={{ margin:0, color:"#9ca3af", fontStyle:"italic" }}>Apparently, 1 in 12 men are colour blind.</p>
       </LoreBlock>
-      <PlaceholderBlock title="⏳ Old Times" note="Coming soon — the early years and the legends of old." />
-      <PlaceholderBlock title="😷 Covid" note="Coming soon — how the game survived lockdown." />
+      <LoreBlock title="⏳ Old Times">
+        Pre-2000, players used to go for their Thursday-night drinks from 7pm. Yes — a few pints were sunk before kick-off. Let's say that that has sensibly been kicked out of the game now… like over 75% of standard passes.
+      </LoreBlock>
+      <LoreBlock title="😷 Covid">
+        <p style={{ margin:"0 0 10px" }}>Yes, ThuNFC existed through Covid. This was when the lack of physical contact really made no difference to proceedings whatsoever. Players turned up in red and white face masks — generally due to the blood and vomit being released due to the illness. Or was that a dream?</p>
+        <p style={{ margin:0 }}>However, the no-contact and lung exasperation has continued through to this day.</p>
+      </LoreBlock>
     </div>
   );
 }
