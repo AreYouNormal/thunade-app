@@ -327,7 +327,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-19";
+const APP_VERSION = "2026-12-02-20";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -4042,15 +4042,50 @@ function PervView() {
   return (
     <div>
       <ExtrasHeading sub="Player Evolution Rewards Vote — launched on December 12th">🏅 PERV Awards</ExtrasHeading>
-      {loaded && filled.length===0 ? (
-        <div style={{ fontSize:13, color:"#6b7280", fontStyle:"italic", marginBottom:16 }}>
-          Winners appear here once announced.
-        </div>
+      {filled.length===0 ? (
+        <PervIntro />
       ) : (
         <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
           {filled.map((a,i)=>card(a,i))}
         </div>
       )}
+    </div>
+  );
+}
+
+// Shared PERV intro + the 12 award descriptions. Used on the PERV tab (until
+// winners are added) and as a permanent Extras sub-tab.
+const PERV_DESCRIPTIONS = [
+  ["Most Improved Player", "It's believed that somehow players go from terrible to highly average. Have your vote."],
+  ["Best Player", "Who stands out. Who uses their extra weight to an advantage. Which player uses their brain to not run after the ball. Who stops when others can't."],
+  ["Best Passer", "Which player consistently hits the ball that badly, the opposition fail to control it, so it aids their team in progression away from scoring an own goal."],
+  ["Miss of the Season", "Who proves beyond a shadow of a doubt they are fit for that floating role up front and is generous to no ends, by missing the easiest of chances and not upsetting the opposition goalkeeper to any extent."],
+  ["Goal of the Season", "Sounds better than biggest fluke."],
+  ["The Pundit Award", "The ThuNFC Gary Neville, Martin Keown and Roy Keane rolled into one — without the understanding of how to play the game."],
+  ["C##t Award", "Never shares the burden of trying to avoid toe-bunger missiles and mis-hit blammers from 2 yards out."],
+  ["Sunday League Award", "You can't trust them with the ball. You can't trust them without. On a Sunday they are the obvious choice for Left Back."],
+  ["Big Time Charlie", "The truest of ThuNFC players. Still think they are 17. Believe they have the ability to beat anyone on the opposition. The Hollywood pass is one brain twitch away and they are never, ever at fault for poor distribution — the receiver should have been in the right place."],
+  ["VAR Award", "If only Thursday Night Football was filmed…"],
+  ["Cole Palmer Award", "Cool as ice, brrrr. But doesn't offer anything in the art of playing football to win matches."],
+  ["Tasmanian Devil", "Looks busy, makes lots of noise, gets around the pitch, but doesn't have much specific use."],
+];
+
+function PervIntro() {
+  return (
+    <div>
+      <div style={{ background:"linear-gradient(135deg,#1a1f2e,#111827)", border:"1px solid #f59e0b30", borderRadius:14, padding:"16px 18px", marginBottom:18 }}>
+        <div style={{ fontSize:13.5, color:"#cbd5e1", lineHeight:1.7 }}>
+          The awards ceremony is the peak of the ThuNFC season — a culmination of the desire, commitment, and inability to play to any decent standard.
+        </div>
+      </div>
+      <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
+        {PERV_DESCRIPTIONS.map(([title, desc]) => (
+          <div key={title} style={{ background:"#111827", border:"1px solid #1f2937", borderRadius:12, padding:"13px 16px" }}>
+            <div style={{ fontSize:12, fontWeight:800, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"0.05em", marginBottom:5 }}>🏅 {title}</div>
+            <div style={{ fontSize:12.5, color:"#9ca3af", lineHeight:1.6 }}>{desc}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -4460,7 +4495,7 @@ export default function App() {
           <div>
             {/* Extras sub-nav */}
             <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:20 }}>
-              {[["began","📖 How It Began"],["affil","🔗 Affiliations"],["rolodex","📇 Rolodex"],["notes","📝 Notes"]].map(([id,label]) => (
+              {[["began","📖 How It Began"],["pervinfo","🏅 PERV Awards"],["affil","🔗 Affiliations"],["rolodex","📇 Rolodex"],["notes","📝 Notes"]].map(([id,label]) => (
                 <button key={id} onClick={() => setExtrasMode(id)} style={{
                   padding:"7px 14px", borderRadius:20,
                   border: extrasMode===id ? "2px solid #f59e0b" : "1px solid #374151",
@@ -4471,6 +4506,12 @@ export default function App() {
               ))}
             </div>
             {extrasMode === "began"   && (settings.hiddenTabs?.began   ? <ComingSoon title="How It Began" /> : <HowItBeganView />)}
+            {extrasMode === "pervinfo" && (
+              <div>
+                <ExtrasHeading sub="The season's honours — vote via text, winners revealed December 12th">🏅 PERV Awards</ExtrasHeading>
+                <PervIntro />
+              </div>
+            )}
             {extrasMode === "affil"   && (settings.hiddenTabs?.affil   ? <ComingSoon title="Affiliations" /> : <AffiliationsView />)}
             {extrasMode === "rolodex" && (settings.hiddenTabs?.rolodex ? <ComingSoon title="Rolodex" /> : <RolodexView />)}
             {extrasMode === "notes"   && (settings.hiddenTabs?.notes   ? <ComingSoon title="Notes" /> : <NotesView />)}
