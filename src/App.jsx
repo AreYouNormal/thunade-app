@@ -37,18 +37,19 @@ const SEEDED_GAMES = [
   {date:"2026-08-27",winningTeam:"Red",redTeam:["Brian", "Green", "Harry", "Jack L", "Joe", "Jon R", "Liam", "Sam T", "Will"],whiteTeam:["Elliot C", "John S", "Kofi", "Miles", "Pring", "Rob", "Shaun", "Smith", "Tony"],scorers:{"Elliot C": 2, "Harry": 2, "Jack L": 1, "Liam": 1},ownGoals:{},gf:4,ga:2},
   {date:"2026-07-23",winningTeam:"Red",redTeam:["Andy", "Brian", "Callum", "Crosby", "Green", "Harry", "Jack L", "Joe", "Miles", "Shaun"],whiteTeam:["Brian Mc", "Elliot C", "Hase", "Jon R", "Kofi", "Liam", "Pring", "Sam T", "Spud", "Tony"],scorers:{"Jack L": 1, "Tony": 1},ownGoals:{"Hase": 1},gf:2,ga:1},
   {date:"2026-08-13",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Conor": 1, "Liam": 1},attendees:["Andy", "Brian", "Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Jack R", "John S", "Jon R", "Kofi", "Liam", "Miles", "Pring", "Shaun"],ownGoals:{},gf:0,ga:0},
-  {date:"2026-09-03",winningTeam:"White",redTeam:["Crosby", "Elliot C", "Harry", "Hase", "John S", "Liam", "Miles", "Pring", "Spud", "Tony"],whiteTeam:["Ade", "Alex", "Conor", "Jon R", "Kofi", "Mark", "Rob", "Sam T", "Shaun", "Will"],scorers:{"Ade": 1, "Harry": 1, "Kofi": 1},ownGoals:{},gf:2,ga:1},
-  {date:"2026-09-10",winningTeam:"Red",redTeam:["Ade", "Callum", "Conor", "Elliot C", "Green", "Hase", "Jack L", "Miles", "Rob", "Sam T", "Shaun"],whiteTeam:["Alex", "Brian", "Harry", "Joe", "Jon R", "Kofi", "Liam", "Mark", "Spud", "Tommo", "Zak"],scorers:{"Ade": 2, "Conor": 1, "Elliot C": 1, "Jack L": 1, "Miles": 2, "Sam T": 1},ownGoals:{},gf:8,ga:0},
-  {date:"2026-09-17",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Andrew": 1, "Callum": 1, "Green": 1, "Kofi": 1},attendees:["Ade", "Alex", "Andrew", "Andy", "Ben", "Callum", "Conor", "Elliot C", "Green", "Harry", "Hase", "Jack L", "Joe", "Kofi", "Mark", "Miles", "Rob", "Sam T", "Shaun", "Smith", "Spud", "Ste"],ownGoals:{},gf:0,ga:0},
+  {date:"2026-09-03",winningTeam:"White",redTeam:["Elliot C", "Harry", "Liam", "Miles", "Hase", "Tony", "John S", "Spud", "Pring", "Crosby"],whiteTeam:["Ade", "Alex", "Sam T", "Will", "Kofi", "Jon R", "Conor", "Rob", "Shaun", "Mark"],scorers:{"Ade": 1, "Kofi": 1, "Harry": 1},ownGoals:{},gf:2,ga:1},
+  {date:"2026-09-10",winningTeam:"Red",redTeam:["Conor", "Elliot C", "Hase", "Sam T", "Ade", "Callum", "Rob", "Andy", "Miles", "Jack L", "Green", "Shaun"],whiteTeam:["Alex", "Brian", "Harry", "John S", "Joe", "Zak", "Spud", "Liam", "Kofi", "Jon R", "Mark", "Tommo"],scorers:{"Ade": 2, "Conor": 1, "Elliot C": 1, "Sam T": 1, "Jack L": 1, "Miles": 2, "Harry": 1, "Mark": 1},ownGoals:{},gf:8,ga:2},
+  {date:"2026-09-17",winningTeam:"Draw",redTeam:["Conor", "Joe", "Jack L", "Sam T", "Green", "Miles", "Ben", "Mark", "Spud", "Ste", "Callum"],whiteTeam:["Ade", "Kofi", "Harry", "Hase", "Elliot C", "Rob", "Alex", "Andrew", "Smith", "Andy", "Liam"],scorers:{"Callum": 1, "Green": 1, "Smith": 1, "Kofi": 1},ownGoals:{},gf:2,ga:2},
   {date:"2026-09-24",winningTeam:"White",redTeam:["Alex", "Andrew", "Gordon", "Jack L", "Joe", "Jon R", "Liam", "Mark", "Miles", "Pring", "Spud"],whiteTeam:["Ade", "Brian", "Callum", "Green", "Harry", "Hase", "Kofi", "Rob", "Sam T", "Zak"],scorers:{"Callum": 3, "Gordon": 1, "Harry": 2, "Jack L": 2, "Liam": 1, "Zak": 1},ownGoals:{},gf:4,ga:6},
-  {date:"2026-10-01",winningTeam:"Red",redTeam:["Alex", "Brian", "Callum", "Gordon", "Harri", "Jack R", "Joe", "Jon R", "Kofi", "Liam", "Sam T"],whiteTeam:["Ade", "Ben", "Brian Mc", "Harry", "Hase", "Jack L", "John S", "Mark", "Miles", "Rob", "Tony"],scorers:{"Brian": 1, "Callum": 1, "Harry": 1, "Joe": 1},ownGoals:{},gf:3,ga:1},
-  {date:"2026-10-08",winningTeam:"Red",redTeam:["Ade", "Alex", "Andrew", "Brian Mc", "Gordon", "Hase", "Joe", "Liam", "Mark", "Pring", "Sam T"],whiteTeam:["Andy", "Brian", "Conor", "Green", "Harri", "Harry", "Jack L", "Jon R", "Kofi", "Miles", "Rob"],scorers:{"Ade": 2, "Brian Mc": 1, "Conor": 1, "Jack L": 1, "Joe": 1, "Mark": 1},ownGoals:{"Alex": 1},gf:5,ga:3},
-  {date:"2026-10-15",winningTeam:"Red",redTeam:["Andrew", "Brian", "Brian Mc", "Conor", "Green", "Harry", "Hase", "Jack L", "Paul Mc", "Rob", "Tony"],whiteTeam:["Ade", "Alex", "Andy", "Ben", "Jack R", "Joe", "Kofi", "Liam", "Miles", "Sam T", "Spud"],scorers:{"Andrew": 1, "Harry": 3, "Jack L": 1, "Liam": 1},ownGoals:{},gf:5,ga:1},
-  {date:"2026-10-22",winningTeam:"White",redTeam:["Ade", "Andy", "Callum", "Green", "Hase", "Joe", "Liam", "Mark", "Paul Mc", "Rob", "Smith", "Tony"],whiteTeam:["Alex", "Andrew", "Conor", "Harry", "Jon R", "Kofi", "Miles", "Sam T", "Spud", "Will C"],scorers:{"Ade": 1, "Andrew": 2, "Harry": 3, "Liam": 2, "Will C": 4},ownGoals:{"Andy": 1},gf:3,ga:10},
+  {date:"2026-10-01",winningTeam:"Red",redTeam:["Alex", "Brian", "Callum", "Gordon", "Jack R", "Joe", "Jon R", "Liam", "Kofi", "Sam T"],whiteTeam:["Ade", "Andrew", "Brian Mc", "Hase", "Harry", "Jack L", "Mark", "Miles", "Rob", "Tony"],scorers:{"Brian": 1, "Callum": 1, "Joe": 1},ownGoals:{},gf:3,ga:0},
+  {date:"2026-10-08",winningTeam:"White",redTeam:["Ade", "Alex", "Andrew", "Brian Mc", "Hase", "Mark", "Pring", "Sam T", "Gordon", "Joe", "Liam"],whiteTeam:["Andy", "Brian", "Conor", "Green", "Harry", "Jack L", "Jon R", "Miles", "Rob", "John S", "Kofi"],scorers:{"Ade": 2, "Brian Mc": 1, "Conor": 1, "Jack L": 1, "Joe": 1, "Mark": 1},ownGoals:{"Alex": 1},gf:3,ga:5},
+  {date:"2026-10-15",winningTeam:"Red",redTeam:["Brian", "Brian Mc", "Conor", "Green", "Harry", "Hase", "Jack L", "Rob", "Tony", "Andrew", "Paul Mc"],whiteTeam:["Ade", "Alex", "Andy", "Ben", "Jack R", "Joe", "Kofi", "Liam", "Miles", "Sam T", "Spud"],scorers:{"Andrew": 1, "Harry": 3, "Jack L": 1, "Liam": 1, "Tony": 1},ownGoals:{},gf:6,ga:1},
+  {date:"2026-10-22",winningTeam:"White",redTeam:["Callum", "Harri", "Green", "Rob", "Hase", "Ade", "Andy", "Paul Mc", "Liam", "Mark"],whiteTeam:["Alex", "Harry", "Conor", "Sam T", "Jon R", "Miles", "Will C2", "Spud", "Andrew", "Kofi"],scorers:{"Ade": 1, "Liam": 2, "Harry": 3, "Andrew": 1, "Will C2": 4},ownGoals:{"Andy": 1},gf:9,ga:3},
   {date:"2026-10-29",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Andrew": 1, "Harry": 2, "Liam": 1},attendees:["Alex", "Andrew", "Brian Mc", "Gordon", "Green", "Harry", "Joe", "Jon R", "Kofi", "Liam", "Mark", "Paul Mc", "Pring", "Rob", "Sam T", "Smith"],ownGoals:{},gf:0,ga:0},
   {date:"2026-11-05",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Callum": 2, "Conor": 1, "Joe": 1, "Liam": 3, "Rob": 1},attendees:["Alex", "Andrew", "Brian", "Callum", "Conor", "Crosby", "Green", "Harry", "Hase", "Joe", "Jon R", "Kofi", "Liam", "Miles", "Paul Mc", "Rob", "Sam T", "Shaun", "Smith", "Spud"],ownGoals:{},gf:0,ga:0},
   {date:"2026-11-12",winningTeam:"Red",redTeam:["Crosby", "Green", "Harri", "Harry", "Jack L", "Liam", "Pring", "Sam T", "Shaun", "Spud"],whiteTeam:["Andrew", "Brian", "Callum", "Gordon", "Hase", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Rob", "Smith"],scorers:{"Green": 1, "Harry": 3, "Joe": 1, "Liam": 4},ownGoals:{},gf:8,ga:1},
   {date:"2026-11-19",winningTeam:"Draw",redTeam:[],whiteTeam:[],scorers:{"Jack L": 1, "Miles": 1, "Sam T": 1},attendees:["Andrew", "Ben", "Brian", "Brian Mc", "Conor", "Crosby", "Gordon", "Green", "Harri", "Harry", "Hase", "Jack L", "Jack R", "Joe", "Jon R", "Miles", "Paul Mc", "Pring", "Rob", "Sam T", "Smith", "Spud"],ownGoals:{"Hase": 1},gf:0,ga:0},
+  {date:"2026-11-26",winningTeam:"Red",redTeam:["Ade", "Andrew", "Conor", "Green", "Jack L", "Jon R", "Liam", "Pring", "Sam T", "Smith"],whiteTeam:["Brian Mc", "Callum", "Crosby", "Gordon", "Harry", "Hase", "Jack R", "Joe", "Miles", "Shaun"],scorers:{"Jack L": 1, "Liam": 1, "Conor": 1, "Callum": 1, "Gordon": 1},ownGoals:{"Crosby": 1},gf:4,ga:2},
 ];
 
 
@@ -200,24 +201,50 @@ function computeStats(allGames) {
 
 
 const DEFAULT_PROFILES = {
-  "Conor": { ageGroup: "u25" },
-  "Elliot C": { ageGroup: "u25" },
-  "Harry": { ageGroup: "u25" },
+  "Conor": { ageGroup: "u25", ability: 2, gd: 6 },
+  "Elliot C": { ageGroup: "u25", ability: 5, fitness: 5 },
+  "Harry": { ageGroup: "u25", ability: 4, fitness: 4 },
   "Jack": { ageGroup: "u25" },
-  "Joe": { ageGroup: "u25" },
-  "Jude": { ageGroup: "u25" },
-  "Callum": { ageGroup: "u25" },
-  "Alex": { ageGroup: "u25" },
-  "Liam": { ageGroup: "u25" },
+  "Joe": { ageGroup: "u25", ability: 4, fitness: 4 },
+  "Jude": { ageGroup: "u25", fitness: 4 },
+  "Callum": { ageGroup: "u25", ability: 5, fitness: 4 },
+  "Alex": { ageGroup: "25-45", ability: 4, fitness: 4 },
+  "Liam": { ageGroup: "u25", fitness: 4 },
   "Roy": { ageGroup: "u25" },
-  "Sam P": { ageGroup: "u25" },
-  "Sam R": { ageGroup: "u25" },
-  "Will": { ageGroup: "u25" },
-  "Zak": { ageGroup: "u25" },
-  "Ade": { ageGroup: "45+" },
-  "Gordon": { ageGroup: "45+" },
-  "Jon R": { ageGroup: "45+" },
+  "Sam P": { ageGroup: "u25", ability: 4, fitness: 4 },
+  "Sam R": { ageGroup: "u25", ability: 5, fitness: 5 },
+  "Will": { ageGroup: "u25", ability: 5, fitness: 5 },
+  "Zak": { ageGroup: "u25", ability: 4, fitness: 4 },
+  "Ade": { ageGroup: "45+", ability: 4, fitness: 4 },
+  "Gordon": { ageGroup: "45+", ability: 1, fitness: 2, gd: -4 },
+  "Jon R": { ageGroup: "45+", ability: 4, fitness: 2 },
   "Shaun": { ageGroup: "45+" },
+  "Jack L": { ageGroup: "u25", ability: 5, fitness: 4 },
+  "Andrew": { ageGroup: "u25", ability: 1, fitness: 2 },
+  "Andy": { ageGroup: "45+", ability: 2 },
+  "Ben": { ageGroup: "25-45", ability: 2, fitness: 4 },
+  "Brian": { ageGroup: "45+", fitness: 1 },
+  "Brian Mc": { ageGroup: "45+", ability: 4 },
+  "Crosby": { ageGroup: "45+", ability: 2 },
+  "Crosby's Bro": { ageGroup: "45+", ability: 1, fitness: 1 },
+  "Green": { ageGroup: "45+", ability: 4, fitness: 2 },
+  "Hase": { ageGroup: "45+", ability: 4, fitness: 2 },
+  "Jack R": { ageGroup: "u25", ability: 3, fitness: 3 },
+  "Jonah": { ageGroup: "25-45" },
+  "Kofi": { ageGroup: "25-45", ability: 4, fitness: 2 },
+  "Mark": { ageGroup: "25-45", fitness: 2 },
+  "Miles": { ageGroup: "45+", ability: 4, fitness: 2 },
+  "Paul": { ageGroup: "45+", ability: 4 },
+  "Paul Mc": { ageGroup: "45+", ability: 2, fitness: 1 },
+  "Pring": { ageGroup: "25-45" },
+  "Rob": { ageGroup: "25-45" },
+  "Sam T": { ageGroup: "25-45", fitness: 4 },
+  "Spud": { ageGroup: "45+", ability: 2, fitness: 1 },
+  "Tommo": { ageGroup: "45+" },
+  "Matty": { ageGroup: "25-45", ability: 5 },
+  "Smith": { ability: 2, fitness: 2 },
+  "Harri": { ageGroup: "u25" },
+  "Will C2": { ageGroup: "u25", ability: 5, fitness: 4 },
 };
 
 const AGE_GROUPS = [
@@ -299,7 +326,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-1";
+const APP_VERSION = "2026-12-02-3";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -2683,33 +2710,40 @@ function TeamPickerView({ players: PLAYERS, profiles, allGames, roster }) {
         if (pick === "red") red.push(p.name); else white.push(p.name);
       });
 
-      // ── Second pass: even out the U25 count via rating-neutral swaps ──────────
+      // ── Second pass: even out each age band via rating-neutral swaps ──────────
+      // Runs for both the U25 band and the 45+ band so neither piles onto one side.
       const ratingOf = (n) => withStats.find(w => w.name === n).rating;
-      const u25Count = (team) => team.filter(isU25).length;
-      let guard = 0;
-      while (Math.abs(u25Count(red) - u25Count(white)) > 1 && guard < 50) {
-        guard++;
-        const heavy = u25Count(red) > u25Count(white) ? red : white;
-        const light = heavy === red ? white : red;
-        // A young player to give away from the heavy team
-        const youngOnHeavy = heavy.filter(isU25).sort((a,b)=>ratingOf(a)-ratingOf(b));
-        // A similar-rated non-young player to take back from the light team
-        const oldOnLight = light.filter(n => !isU25(n)).sort((a,b)=>ratingOf(a)-ratingOf(b));
-        if (!youngOnHeavy.length || !oldOnLight.length) break;
-        // Pick the swap that keeps ratings closest
-        let bestSwap = null, bestDiff = Infinity;
-        youngOnHeavy.forEach(y => {
-          oldOnLight.forEach(o => {
-            const diff = Math.abs(ratingOf(y) - ratingOf(o));
-            if (diff < bestDiff) { bestDiff = diff; bestSwap = [y, o]; }
+      const inBand = (band) => (n) => (profiles?.[n]?.ageGroup) === band;
+      const evenOutBand = (band) => {
+        const isIn = inBand(band);
+        const bandCount = (team) => team.filter(isIn).length;
+        let guard = 0;
+        while (Math.abs(bandCount(red) - bandCount(white)) > 1 && guard < 50) {
+          guard++;
+          const heavy = bandCount(red) > bandCount(white) ? red : white;
+          const light = heavy === red ? white : red;
+          // A band member to give away from the heavy team
+          const bandOnHeavy = heavy.filter(isIn).sort((a,b)=>ratingOf(a)-ratingOf(b));
+          // A similar-rated non-band player to take back from the light team
+          const otherOnLight = light.filter(n => !isIn(n)).sort((a,b)=>ratingOf(a)-ratingOf(b));
+          if (!bandOnHeavy.length || !otherOnLight.length) break;
+          // Pick the swap that keeps ratings closest
+          let bestSwap = null, bestDiff = Infinity;
+          bandOnHeavy.forEach(y => {
+            otherOnLight.forEach(o => {
+              const diff = Math.abs(ratingOf(y) - ratingOf(o));
+              if (diff < bestDiff) { bestDiff = diff; bestSwap = [y, o]; }
+            });
           });
-        });
-        if (!bestSwap) break;
-        const [y, o] = bestSwap;
-        // Perform swap
-        heavy.splice(heavy.indexOf(y), 1); heavy.push(o);
-        light.splice(light.indexOf(o), 1); light.push(y);
-      }
+          if (!bestSwap) break;
+          const [y, o] = bestSwap;
+          heavy.splice(heavy.indexOf(y), 1); heavy.push(o);
+          light.splice(light.indexOf(o), 1); light.push(y);
+        }
+      };
+      // Balance the 45+ veterans first (usually the scarcer band), then the U25s.
+      evenOutBand("45+");
+      evenOutBand("u25");
 
       setRedTeam(red);
       setWhiteTeam(white);
