@@ -327,7 +327,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-22";
+const APP_VERSION = "2026-12-02-23";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -2018,6 +2018,7 @@ function RegistryView({ onGameSaved, savedGames, setSavedGames, settings, update
           <div style={{ fontSize:10, color:"#4b5563", marginBottom:8 }}>Off = the tab stays visible but shows "Coming soon". Flip on to reveal it.</div>
           <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
             {[
+              { id:"player", label:"👤 My Stats" },
               { id:"team", label:"👕 Team" },
               { id:"form", label:"📈 Form" },
               { id:"h2h", label:"⚔️ H2H" },
@@ -4469,7 +4470,7 @@ export default function App() {
       <Ticker messages={tickerCfg.messages} autoLines={buildTickerLines(PLAYERS, TEAM_GAMES, tickerCfg.stats)} />
 
       <div style={{ padding:"18px 16px", boxSizing:"border-box", width:"100%", overflowX:"hidden" }}>
-        {mode === "player" && (
+        {mode === "player" && (settings.hiddenTabs?.player ? <ComingSoon title="My Stats" /> : (
           <>
             <input placeholder="Search player..." value={search} onChange={e => setSearch(e.target.value)}
               style={{ width:"100%", boxSizing:"border-box", background:"#1f2937", border:"1px solid #374151", borderRadius:8, padding:"10px 14px", color:"#f9fafb", fontSize:14, marginBottom:12, outline:"none" }} />
@@ -4486,7 +4487,7 @@ export default function App() {
             </div>
             {player && <PlayerCard player={player} maxGoals={maxGoals} maxWins={maxWins} maxGames={maxGames} />}
           </>
-        )}
+        ))}
         {mode === "team" && (settings.hiddenTabs?.team ? <ComingSoon title="Team" /> : <TeamPanel teamGames={TEAM_GAMES} players={PLAYERS} profiles={playerProfiles} allGames={allGames} />)}
         {mode === "form" && (settings.hiddenTabs?.form ? <ComingSoon title="Form" /> : <FormView savedGames={savedGames} players={PLAYERS} />)}
         {mode === "h2h" && (settings.hiddenTabs?.h2h ? <ComingSoon title="H2H" /> : <H2HView savedGames={savedGames} roster={fullRoster} />)}
