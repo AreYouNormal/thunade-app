@@ -327,7 +327,7 @@ const SUPABASE_READY = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.leng
 
 // Bumped on each deploy so devices (esp. iOS home-screen apps) force-refresh to
 // the newest code instead of showing a stale cached version.
-const APP_VERSION = "2026-12-02-23";
+const APP_VERSION = "2026-12-10-1";
 
 // ─── SHARED CLOUD STORAGE (Supabase) ─────────────────────────────────────────
 // All devices read/write the SAME central table, so everyone shares one dataset.
@@ -3998,6 +3998,25 @@ function ComingSoon({ title }) {
   );
 }
 
+// The Matthew Henderson Award — a tribute, not a voted award. Always shown at
+// the foot of the PERV tab and the Extras PERV sub-tab.
+function MattHendersonTribute() {
+  return (
+    <div style={{ background:"linear-gradient(135deg,#1a1420,#0f0b14)", border:"1px solid #c084fc40", borderRadius:14, padding:"18px 20px", marginTop:18 }}>
+      <div style={{ fontSize:12, fontWeight:800, color:"#c084fc", textTransform:"uppercase", letterSpacing:"0.06em", marginBottom:10 }}>🕊️ The Matthew Henderson Award</div>
+      <div style={{ fontSize:13.5, color:"#cbd5e1", lineHeight:1.7, marginBottom:14 }}>
+        In memory of Mat Henderson — a ThuNFC regular we lost to cancer. Each year the lads give to a chosen charity in his name. It's a way for anyone who can make the night out, still to see some good from the kitty — some of it goes to those less fortunate, and a good thing to do at this time of year.
+      </div>
+      <div style={{ fontSize:10, color:"#6b7280", textTransform:"uppercase", letterSpacing:"0.08em", marginBottom:8, fontFamily:"monospace" }}>Charities we've supported</div>
+      <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
+        <div style={{ fontSize:12.5, color:"#9ca3af", lineHeight:1.5 }}>❤️ <span style={{ color:"#e2e8f0", fontWeight:600 }}>Woodlands Hospice, Aintree</span> — where Mat received his palliative care</div>
+        <div style={{ fontSize:12.5, color:"#9ca3af", lineHeight:1.5 }}>❤️ <span style={{ color:"#e2e8f0", fontWeight:600 }}>Macmillan Cancer Support</span></div>
+        <div style={{ fontSize:12.5, color:"#9ca3af", lineHeight:1.5 }}>❤️ <span style={{ color:"#e2e8f0", fontWeight:600 }}>ManKind Initiative</span></div>
+      </div>
+    </div>
+  );
+}
+
 function PervView() {
   const [perv, setPerv] = React.useState({});
   const [loaded, setLoaded] = React.useState(false);
@@ -4051,9 +4070,12 @@ function PervView() {
       {filled.length===0 ? (
         <PervIntro />
       ) : (
-        <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-          {filled.map((a,i)=>card(a,i))}
-        </div>
+        <>
+          <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
+            {filled.map((a,i)=>card(a,i))}
+          </div>
+          <MattHendersonTribute />
+        </>
       )}
     </div>
   );
@@ -4092,6 +4114,7 @@ function PervIntro() {
           </div>
         ))}
       </div>
+      <MattHendersonTribute />
     </div>
   );
 }
@@ -4527,4 +4550,3 @@ export default function App() {
     </div>
   );
 }
-
